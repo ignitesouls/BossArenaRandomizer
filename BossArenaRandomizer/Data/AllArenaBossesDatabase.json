@@ -15,6 +15,14 @@
     "scaling": 8,
     "dlc": false
   },
+  "Alabaster Lord": {
+    "id": "14000680",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 3,
+    "scaling": 6,
+    "dlc": false
+  },
   "Alburanic Archer on Wolf": {
     "id": "1048560352",
     "type": 9,
@@ -37,6 +45,22 @@
     "nightBoss": 0,
     "region": 12,
     "scaling": 7,
+    "dlc": false
+  },
+  "Ancestral Follower": {
+    "id": "12020366",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 14,
+    "scaling": 9,
+    "dlc": false
+  },
+  "Ancestral Follower Shaman": {
+    "id": "12020391",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 14,
+    "scaling": 9,
     "dlc": false
   },
   "Ancient Dragon Lansseax": {
@@ -103,6 +127,30 @@
     "scaling": 18,
     "dlc": false
   },
+  "Banished Knight (Halberd)": {
+    "id": "13000381",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 8,
+    "scaling": 14,
+    "dlc": false
+  },
+  "Banished Knight (Sword and Shield)": {
+    "id": "13000382",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 8,
+    "scaling": 14,
+    "dlc": false
+  },
+  "Banished Knight (Two Swords)": {
+    "id": "13000388",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 8,
+    "scaling": 14,
+    "dlc": false
+  },
   "Base Serpent Messmer": {
     "id": "21010800",
     "type": 2,
@@ -110,6 +158,14 @@
     "region": 20,
     "scaling": 31,
     "dlc": true
+  },
+  "Battlemage": {
+    "id": "15000340",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 11,
+    "scaling": 18,
+    "dlc": false
   },
   "Battlemage Hugues": {
     "id": "1049390850",
@@ -141,6 +197,22 @@
     "nightBoss": 0,
     "region": 1,
     "scaling": 2,
+    "dlc": false
+  },
+  "Beastman of Farum Azula (Curved Sword)": {
+    "id": "13000210",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 8,
+    "scaling": 14,
+    "dlc": false
+  },
+  "Beastman of Farum Azula (Incants)": {
+    "id": "13000207",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 8,
+    "scaling": 14,
     "dlc": false
   },
   "Beastman of Farum Azula Duo": {
@@ -223,6 +295,14 @@
     "scaling": 7,
     "dlc": false
   },
+  "Black Knight (Horse)": {
+    "id": "2831875",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 20,
+    "scaling": 25,
+    "dlc": true
+  },
   "Black Knight Edredd": {
     "id": "2049430850",
     "type": 3,
@@ -238,6 +318,30 @@
     "region": 20,
     "scaling": 27,
     "dlc": true
+  },
+  "Blackflame Monk (Flameblade)": {
+    "id": "2801359",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 5,
+    "scaling": 11,
+    "dlc": false
+  },
+  "Blackflame Monk (Flamemace)": {
+    "id": "34130298",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 4,
+    "scaling": 15,
+    "dlc": false
+  },
+  "Bloodbane Crow": {
+    "id": "12050343",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 17,
+    "scaling": 17,
+    "dlc": false
   },
   "Bloodhound Knight Boss": {
     "id": "31050800",
@@ -255,6 +359,14 @@
     "scaling": 4,
     "dlc": false
   },
+  "Boar": {
+    "id": "2822221",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 24,
+    "scaling": 30,
+    "dlc": true
+  },
   "Bols Carian Knight": {
     "id": "1033450800",
     "type": 7,
@@ -269,6 +381,14 @@
     "nightBoss": 0,
     "region": 7,
     "scaling": 18,
+    "dlc": false
+  },
+  "Broken Gargoyle": {
+    "id": "2801069",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 15,
+    "scaling": 11,
     "dlc": false
   },
   "Castle Sol Banished Knight": {
@@ -309,6 +429,14 @@
     "nightBoss": 0,
     "region": 18,
     "scaling": 24,
+    "dlc": true
+  },
+  "Chief Bloodfiend (Spear)": {
+    "id": "2047470200",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 20,
+    "scaling": 26,
     "dlc": true
   },
   "Cleanrot Knight Boss": {
@@ -405,6 +533,22 @@
     "nightBoss": 0,
     "region": 3,
     "scaling": 8,
+    "dlc": false
+  },
+  "Cuckoo Knight": {
+    "id": "2802001",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 3,
+    "scaling": 6,
+    "dlc": false
+  },
+  "Cuckoo Knight (Horse)": {
+    "id": "2802002",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 3,
+    "scaling": 6,
     "dlc": false
   },
   "Curseblade Labirith": {
@@ -519,6 +663,14 @@
     "scaling": 32,
     "dlc": true
   },
+  "Deathblight Crab": {
+    "id": "2810398",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 3,
+    "scaling": 6,
+    "dlc": false
+  },
   "Decaying Ekzykes": {
     "id": "1048370800",
     "type": 3,
@@ -575,6 +727,14 @@
     "scaling": 23,
     "dlc": true
   },
+  "Depraved Perfumer": {
+    "id": "2802158",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 3,
+    "scaling": 6,
+    "dlc": false
+  },
   "Devonia": {
     "id": "2045470200",
     "type": 3,
@@ -583,12 +743,28 @@
     "scaling": 28,
     "dlc": true
   },
+  "Direwolf": {
+    "id": "1035500342",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 3,
+    "scaling": 6,
+    "dlc": false
+  },
   "Divine Beast Dancing Lion": {
     "id": "20000800",
     "type": 2,
     "nightBoss": 0,
     "region": 18,
     "scaling": 25,
+    "dlc": true
+  },
+  "Divine Bird Warrior": {
+    "id": "20010450",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 25,
+    "scaling": 32,
     "dlc": true
   },
   "Draconic Tree Sentinel": {
@@ -662,6 +838,14 @@
     "region": 6,
     "scaling": 9,
     "dlc": false
+  },
+  "Enir-Ilim Gravebird": {
+    "id": "20010330",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 25,
+    "scaling": 32,
+    "dlc": true
   },
   "Erdtree Avatar Bellum": {
     "id": "1038480800",
@@ -743,6 +927,14 @@
     "scaling": 9,
     "dlc": false
   },
+  "Fat Oracle Envoy": {
+    "id": "15000440",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 11,
+    "scaling": 18,
+    "dlc": false
+  },
   "Fell Twins": {
     "id": "34140850",
     "type": 3,
@@ -781,6 +973,62 @@
     "nightBoss": 0,
     "region": 7,
     "scaling": 16,
+    "dlc": false
+  },
+  "Fire Knight Kuud": {
+    "id": "21010459",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 20,
+    "scaling": 29,
+    "dlc": true
+  },
+  "Fire Knight Salza": {
+    "id": "21020450",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 20,
+    "scaling": 27,
+    "dlc": true
+  },
+  "Fire Monk (Flameblade)": {
+    "id": "30170313",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 7,
+    "scaling": 16,
+    "dlc": false
+  },
+  "Fire Monk (Flamemace)": {
+    "id": "30170310",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 7,
+    "scaling": 12,
+    "dlc": false
+  },
+  "Fire Prelate (Crozier)": {
+    "id": "1035540200",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 5,
+    "scaling": 9,
+    "dlc": false
+  },
+  "Fire Prelate (Whip)": {
+    "id": "1050540300",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 7,
+    "scaling": 12,
+    "dlc": false
+  },
+  "Fire Sword Troll": {
+    "id": "1051360340",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 4,
+    "scaling": 8,
     "dlc": false
   },
   "Flying Dragon Agheel": {
@@ -823,6 +1071,14 @@
     "scaling": 15,
     "dlc": false
   },
+  "Funny Ant": {
+    "id": "12030256",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 15,
+    "scaling": 11,
+    "dlc": false
+  },
   "Ghostflame Dragon and Skeletons": {
     "id": "2048380850",
     "type": 3,
@@ -846,6 +1102,94 @@
     "region": 20,
     "scaling": 33,
     "dlc": true
+  },
+  "Giant Albinauric Crab": {
+    "id": "2802996",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 3,
+    "scaling": 6,
+    "dlc": false
+  },
+  "Giant Ant": {
+    "id": "12030295",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 15,
+    "scaling": 11,
+    "dlc": false
+  },
+  "Giant Beast Skeleton": {
+    "id": "43010300",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 18,
+    "scaling": 23,
+    "dlc": true
+  },
+  "Giant Crab": {
+    "id": "2831198",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 18,
+    "scaling": 23,
+    "dlc": true
+  },
+  "Giant Crayfish": {
+    "id": "35000400",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 6,
+    "scaling": 13,
+    "dlc": false
+  },
+  "Giant Crayfish (Mountaintops)": {
+    "id": "1054560312",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 7,
+    "scaling": 12,
+    "dlc": false
+  },
+  "Giant Crow": {
+    "id": "1047400260",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 4,
+    "scaling": 7,
+    "dlc": false
+  },
+  "Giant Dog": {
+    "id": "2820754",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 4,
+    "scaling": 15,
+    "dlc": false
+  },
+  "Giant Land Squirt": {
+    "id": "30180450",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 7,
+    "scaling": 12,
+    "dlc": false
+  },
+  "Giant Madness Rat": {
+    "id": "28000380",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 23,
+    "scaling": 31,
+    "dlc": true
+  },
+  "Giant Rat": {
+    "id": "31070280",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 5,
+    "scaling": 9,
+    "dlc": false
   },
   "Glintstone Dragon Adula": {
     "id": "1034420800",
@@ -877,6 +1221,22 @@
     "nightBoss": 0,
     "region": 9,
     "scaling": 17,
+    "dlc": false
+  },
+  "Godrick Knight": {
+    "id": "1046360250",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 1,
+    "scaling": 1,
+    "dlc": false
+  },
+  "Godrick Knight (Horse)": {
+    "id": "1043390280",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 1,
+    "scaling": 1,
     "dlc": false
   },
   "Godrick the Grafted": {
@@ -943,6 +1303,14 @@
     "scaling": 11,
     "dlc": false
   },
+  "Gowry\u0027s Dog": {
+    "id": "2821221",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 4,
+    "scaling": 7,
+    "dlc": false
+  },
   "Grafted Scion Boss": {
     "id": "10010800",
     "type": 3,
@@ -967,6 +1335,22 @@
     "scaling": 2,
     "dlc": false
   },
+  "Gravebird": {
+    "id": "2045440200",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 18,
+    "scaling": 21,
+    "dlc": true
+  },
+  "Graven School": {
+    "id": "1048390399",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 4,
+    "scaling": 7,
+    "dlc": false
+  },
   "Great Wyrm Theodorix": {
     "id": "1050560800",
     "type": 3,
@@ -981,6 +1365,14 @@
     "nightBoss": 0,
     "region": 1,
     "scaling": 2,
+    "dlc": false
+  },
+  "Haligtree Knight": {
+    "id": "15000275",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 11,
+    "scaling": 19,
     "dlc": false
   },
   "Hinterlands Colossal Hand": {
@@ -998,6 +1390,22 @@
     "region": 9,
     "scaling": 17,
     "dlc": false
+  },
+  "Horned Warrior (Curved Swords)": {
+    "id": "20000400",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 18,
+    "scaling": 22,
+    "dlc": true
+  },
+  "Horned Warrior (Greatsword)": {
+    "id": "20000401",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 18,
+    "scaling": 22,
+    "dlc": true
   },
   "Hornsent (Leda Fight)": {
     "id": "20010722",
@@ -1047,6 +1455,22 @@
     "scaling": 30,
     "dlc": true
   },
+  "Kaiden Sellsword": {
+    "id": "2812023",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 1,
+    "scaling": 1,
+    "dlc": false
+  },
+  "Kaiden Sellsword (Horse)": {
+    "id": "2801685",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 1,
+    "scaling": 1,
+    "dlc": false
+  },
   "Kindred of Rot Duo": {
     "id": "31070800",
     "type": 4,
@@ -1071,6 +1495,14 @@
     "scaling": 30,
     "dlc": true
   },
+  "Land Octopus": {
+    "id": "30200200",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 10,
+    "scaling": 16,
+    "dlc": false
+  },
   "Leda (Leda Fight)": {
     "id": "20010720",
     "type": 9,
@@ -1085,6 +1517,22 @@
     "nightBoss": 0,
     "region": 2,
     "scaling": 4,
+    "dlc": false
+  },
+  "Leyndell Knight": {
+    "id": "1039510363",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 6,
+    "scaling": 8,
+    "dlc": false
+  },
+  "Leyndell Knight (Horse)": {
+    "id": "1039510361",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 6,
+    "scaling": 8,
     "dlc": false
   },
   "Lichdragon Fortissax": {
@@ -1111,12 +1559,28 @@
     "scaling": 10,
     "dlc": false
   },
+  "Living Jar Warrior": {
+    "id": "30180350",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 7,
+    "scaling": 12,
+    "dlc": false
+  },
   "Loretta Knight of the Haligtree": {
     "id": "15000850",
     "type": 2,
     "nightBoss": 0,
     "region": 11,
     "scaling": 19,
+    "dlc": false
+  },
+  "Mad Pumpkin Head (Hammer)": {
+    "id": "2812872",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 1,
+    "scaling": 1,
     "dlc": false
   },
   "Mad Pumpkin Head Boss": {
@@ -1133,6 +1597,22 @@
     "nightBoss": 0,
     "region": 4,
     "scaling": 8,
+    "dlc": false
+  },
+  "Madness Miranda": {
+    "id": "2800322",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 13,
+    "scaling": 11,
+    "dlc": false
+  },
+  "Magic Miranda": {
+    "id": "2802616",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 3,
+    "scaling": 6,
     "dlc": false
   },
   "Magma Wyrm Gael Tunnel": {
@@ -1175,12 +1655,60 @@
     "scaling": 16,
     "dlc": false
   },
+  "Man-Serpent": {
+    "id": "2801361",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 5,
+    "scaling": 11,
+    "dlc": false
+  },
+  "Man-Serpent Sorcerer": {
+    "id": "2801362",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 5,
+    "scaling": 11,
+    "dlc": false
+  },
   "Margit The Fell Omen": {
     "id": "10000850",
     "type": 2,
     "nightBoss": 0,
     "region": 1,
     "scaling": 4,
+    "dlc": false
+  },
+  "Mausoleum Knight": {
+    "id": "2810488",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 3,
+    "scaling": 6,
+    "dlc": false
+  },
+  "Mausoleum Knight (Horse)": {
+    "id": "2801056",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 15,
+    "scaling": 11,
+    "dlc": false
+  },
+  "Medium Bigmouth Imp": {
+    "id": "40010301",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 20,
+    "scaling": 26,
+    "dlc": true
+  },
+  "Medium Fingercreeper": {
+    "id": "1035500354",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 3,
+    "scaling": 6,
     "dlc": false
   },
   "Messmer the Impaler": {
@@ -1214,6 +1742,22 @@
     "region": 14,
     "scaling": 11,
     "dlc": false
+  },
+  "Mini Bear": {
+    "id": "2813607",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 1,
+    "scaling": 1,
+    "dlc": false
+  },
+  "Mini Red Bear": {
+    "id": "2831929",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 20,
+    "scaling": 25,
+    "dlc": true
   },
   "Miranda Blossom and Sprouts": {
     "id": "31020800",
@@ -1277,6 +1821,14 @@
     "nightBoss": 0,
     "region": 6,
     "scaling": 11,
+    "dlc": false
+  },
+  "Night Maiden": {
+    "id": "2800385",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 14,
+    "scaling": 9,
     "dlc": false
   },
   "Night\u0027s Cavalry Altus": {
@@ -1367,6 +1919,22 @@
     "scaling": 8,
     "dlc": false
   },
+  "Omen (Axe)": {
+    "id": "35000363",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 6,
+    "scaling": 13,
+    "dlc": false
+  },
+  "Omen (Cleaver)": {
+    "id": "35000362",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 6,
+    "scaling": 13,
+    "dlc": false
+  },
   "Omenkiller Boss": {
     "id": "1035420800",
     "type": 3,
@@ -1389,6 +1957,30 @@
     "nightBoss": 0,
     "region": 6,
     "scaling": 10,
+    "dlc": false
+  },
+  "Operatic Bat": {
+    "id": "39200350",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 3,
+    "scaling": 7,
+    "dlc": false
+  },
+  "Page": {
+    "id": "2047440322",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 18,
+    "scaling": 24,
+    "dlc": true
+  },
+  "Perfumer": {
+    "id": "31180207",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 6,
+    "scaling": 8,
     "dlc": false
   },
   "Promised Consort Radahn 1": {
@@ -1511,6 +2103,22 @@
     "scaling": 9,
     "dlc": false
   },
+  "Redmane Knight": {
+    "id": "2821421",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 4,
+    "scaling": 8,
+    "dlc": false
+  },
+  "Redmane Knight (Horse)": {
+    "id": "2820905",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 4,
+    "scaling": 7,
+    "dlc": false
+  },
   "Regal Ancestor Spirit": {
     "id": "12090800",
     "type": 2,
@@ -1558,6 +2166,14 @@
     "region": 24,
     "scaling": 32,
     "dlc": true
+  },
+  "Rotten Miranda Blossom": {
+    "id": "31200350",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 4,
+    "scaling": 7,
+    "dlc": false
   },
   "Roundtable Knight Vyke": {
     "id": "1053560800",
@@ -1655,6 +2271,30 @@
     "scaling": 17,
     "dlc": false
   },
+  "Sleep Bloodfiend": {
+    "id": "22000400",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 19,
+    "scaling": 27,
+    "dlc": true
+  },
+  "Smith Golem": {
+    "id": "42030300",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 20,
+    "scaling": 26,
+    "dlc": true
+  },
+  "Snowfield Troll": {
+    "id": "2821724",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 7,
+    "scaling": 12,
+    "dlc": false
+  },
   "Soldier of Godrick": {
     "id": "18000850",
     "type": 4,
@@ -1663,6 +2303,22 @@
     "scaling": 1,
     "dlc": false
   },
+  "Spider Scorpion": {
+    "id": "2050430200",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 20,
+    "scaling": 25,
+    "dlc": true
+  },
+  "Spirit Eel": {
+    "id": "2047370220",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 19,
+    "scaling": 24,
+    "dlc": true
+  },
   "Starscourge Radahn": {
     "id": "1052380800",
     "type": 2,
@@ -1670,6 +2326,14 @@
     "region": 4,
     "scaling": 11,
     "dlc": false
+  },
+  "Stone Sentry": {
+    "id": "22000280",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 19,
+    "scaling": 27,
+    "dlc": true
   },
   "Stonedigger Troll": {
     "id": "32010800",
@@ -1693,6 +2357,22 @@
     "nightBoss": 0,
     "region": 10,
     "scaling": 16,
+    "dlc": false
+  },
+  "Swirling Magma Man-Serpent": {
+    "id": "16000327",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 5,
+    "scaling": 11,
+    "dlc": false
+  },
+  "Tall Oracle Envoy": {
+    "id": "11000390",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 6,
+    "scaling": 10,
     "dlc": false
   },
   "Tibia Mariner Altus": {
@@ -1789,6 +2469,14 @@
     "nightBoss": 0,
     "region": 14,
     "scaling": 12,
+    "dlc": false
+  },
+  "Warhawk": {
+    "id": "13000365",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 8,
+    "scaling": 14,
     "dlc": false
   },
   "Wind Divine Warrior": {
