@@ -2373,7 +2373,7 @@
     "nightBoss": 0,
     "region": 20,
     "scaling": 25,
-    "dlc": false
+    "dlc": true
   },
   "Swordhand of Night Jolan": {
     "id": "2051450701",
@@ -2381,7 +2381,7 @@
     "nightBoss": 0,
     "region": 20,
     "scaling": 25,
-    "dlc": false
+    "dlc": true
   },
   "Tall Oracle Envoy": {
     "id": "11000390",

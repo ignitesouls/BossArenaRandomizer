@@ -33,6 +33,8 @@ namespace BossArenaRandomizer.Services
 
         public bool ClearArenasEnabled { get; init; }
         public string ClearArenaReplacementId { get; init; } = "2822374";
+        // Puts regular enemies from Data\NpcFightEnemies.json in place of the NPC fights listed there
+        public bool RandomizeRegularEnemiesToNpcFights { get; init; }
         public bool WriteOutputFiles { get; init; } = true;
 
         public int MaxAttempts { get; init; } = 1500;

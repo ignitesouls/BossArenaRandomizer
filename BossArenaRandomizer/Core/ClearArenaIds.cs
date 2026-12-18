@@ -20,16 +20,17 @@ namespace BossArenaRandomizer.Core
                 ?? throw new InvalidDataException($"{FileName} must contain a JSON array of IDs.");
         }
 
-        private static string ResolveDataPath()
+        // Also used for BAR's other files in the Data folder, such as NpcFightEnemies.json
+        internal static string ResolveDataPath(string fileName = FileName)
         {
             foreach (var root in GetDataRoots())
             {
-                string candidate = Path.Combine(root, "Data", FileName);
+                string candidate = Path.Combine(root, "Data", fileName);
                 if (File.Exists(candidate))
                     return candidate;
             }
 
-            throw new FileNotFoundException($"Clear arena ID file not found. Expected Data\\{FileName}.");
+            throw new FileNotFoundException($"{fileName} not found. Expected Data\\{fileName}.");
         }
 
         private static IEnumerable<string> GetDataRoots()

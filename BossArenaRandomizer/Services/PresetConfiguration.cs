@@ -8,5 +8,6 @@ namespace BossArenaRandomizer.Services
         public string PairingPreset { get; set; } = string.Empty;
         public bool? ClearArenasEnabled { get; set; }
         public string ClearArenaReplacementId { get; set; } = "2822374";
+        public bool RandomizeRegularEnemiesToNpcFights { get; set; }
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -88,6 +89,26 @@ namespace BossArenaRandomizer.Services
                 };
             }
 
+            NpcFightEnemies? npcFights = null;
+            if (request.RandomizeRegularEnemiesToNpcFights)
+            {
+                try
+                {
+                    npcFights = NpcFightEnemies.Load();
+                    var taken = request.SelectedArenaIds.ToList();
+                    if (request.ClearArenasEnabled)
+                        taken.AddRange(ClearArenaIds.Load());
+
+                    string npcFightError = npcFights.Check(taken);
+                    if (!string.IsNullOrWhiteSpace(npcFightError))
+                        return Fail(npcFightError);
+                }
+                catch (Exception ex)
+                {
+                    return Fail($"NPC fights could not be loaded: {ex.Message}");
+                }
+            }
+
             var result = new GenerationResult
             {
                 Success = true,
@@ -135,6 +156,7 @@ namespace BossArenaRandomizer.Services
                 }
 
                 var finalAssignments = assignResult.AssignmentPairs;
+                var npcFightAssignments = npcFights?.Place(seed) ?? new List<AssignmentPair>();
                 string outputPath = string.Empty;
 
                 if (request.WriteOutputFiles)
@@ -149,7 +171,7 @@ namespace BossArenaRandomizer.Services
                             seed);
 
                         _assignmentWriter.Write(
-                            finalAssignments,
+                            finalAssignments.Concat(npcFightAssignments).ToList(),
                             outputPath,
                             optionsFilePath,
                             seed,
@@ -194,6 +216,13 @@ namespace BossArenaRandomizer.Services
                     debugLog.AppendLine($"Output: {outputPath}");
 
                 debugLog.AppendAssignments(finalAssignments);
+                if (npcFightAssignments.Count > 0)
+                {
+                    debugLog.AppendLine();
+                    debugLog.AppendLine("NPC Fights");
+                    foreach (var pair in npcFightAssignments)
+                        debugLog.AppendLine($"  {NpcFightEnemies.DisplayLine(pair)}");
+                }
 
                 var uniformityLines = _uniformityReporter.BuildReport(
                     finalAssignments,
@@ -204,6 +233,14 @@ namespace BossArenaRandomizer.Services
 
                 result.UniformityLines = uniformityLines;
                 result.DisplayGroups = _displayBuilder.Build(finalAssignments);
+                if (npcFightAssignments.Count > 0)
+                {
+                    result.DisplayGroups.Add(new GenerationDisplayGroup
+                    {
+                        RegionName = "NPC Fights",
+                        Lines = npcFightAssignments.Select(NpcFightEnemies.DisplayLine).ToList()
+                    });
+                }
             }
 
             if (result.BatchResults.All(x => !x.Success))

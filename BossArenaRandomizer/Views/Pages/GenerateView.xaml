@@ -185,6 +185,22 @@
                         <TextBox Grid.Column="1"
                                  Text="{Binding ClearArenaReplacementId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                     </Grid>
+
+                    <Grid Margin="0,9,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="96"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="NPC Fights" Foreground="#A9A9B3" VerticalAlignment="Center"/>
+                        <CheckBox Grid.Column="1"
+                                  IsChecked="{Binding RandomizeRegularEnemiesToNpcFights, Mode=TwoWay}"
+                                  ToolTip="Regular enemies replace the NPC fights listed in Data\NpcFightEnemies.json"
+                                  VerticalAlignment="Center">
+                            <TextBlock Text="Randomize Regular Enemies to certain NPC fights"
+                                       Foreground="White"
+                                       TextWrapping="Wrap"/>
+                        </CheckBox>
+                    </Grid>
                 </StackPanel>
             </Border>
 

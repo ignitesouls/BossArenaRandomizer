@@ -211,6 +211,17 @@ namespace BossArenaRandomizer.ViewModels
             }
         }
 
+        private bool _randomizeRegularEnemiesToNpcFights;
+        public bool RandomizeRegularEnemiesToNpcFights
+        {
+            get => _randomizeRegularEnemiesToNpcFights;
+            set
+            {
+                if (SetProperty(ref _randomizeRegularEnemiesToNpcFights, value))
+                    InvalidateActiveConfiguration();
+            }
+        }
+
         private string _lastGeneratedOutputPath = string.Empty;
         public string LastGeneratedOutputPath
         {
@@ -521,7 +532,8 @@ namespace BossArenaRandomizer.ViewModels
                     ClearArenasEnabled = ClearArenasEnabled,
                     ClearArenaReplacementId = string.IsNullOrWhiteSpace(clearArenaReplacementId)
                         ? "2822374"
-                        : clearArenaReplacementId
+                        : clearArenaReplacementId,
+                    RandomizeRegularEnemiesToNpcFights = RandomizeRegularEnemiesToNpcFights
                 });
 
                 LoadConfigurations();
@@ -706,6 +718,7 @@ namespace BossArenaRandomizer.ViewModels
                     ClearArenaReplacementId = string.IsNullOrWhiteSpace(configuration.ClearArenaReplacementId)
                         ? "2822374"
                         : configuration.ClearArenaReplacementId.Trim();
+                    RandomizeRegularEnemiesToNpcFights = configuration.RandomizeRegularEnemiesToNpcFights;
 
                     ApplyArenaPresetSelection(SelectedArenaPreset);
                     ApplyBossPresetSelection(SelectedBossPreset);
@@ -959,6 +972,7 @@ namespace BossArenaRandomizer.ViewModels
                 ClearArenaReplacementId = string.IsNullOrWhiteSpace(clearArenaReplacementId)
                     ? "2822374"
                     : clearArenaReplacementId,
+                RandomizeRegularEnemiesToNpcFights = RandomizeRegularEnemiesToNpcFights,
                 SeedCount = seedCountOverride ?? SeedCount,
                 ReplaySeed = replaySeed,
                 FileNamePattern = FileNamePattern,

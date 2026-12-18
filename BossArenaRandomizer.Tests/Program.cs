@@ -11,7 +11,8 @@ var tests = new (string Name, Action Run)[]
     ("Preset configuration saves and loads all references", PresetConfigurationRoundTrips),
     ("Clear arena IDs save, reload, and reject duplicates", ClearArenaIdsRoundTrip),
     ("Output failure does not stop the batch", OutputFailureDoesNotStopBatch),
-    ("Custom analyze lines save, reload, and match", CustomAnalyzeLinesRoundTrip)
+    ("Custom analyze lines save, reload, and match", CustomAnalyzeLinesRoundTrip),
+    ("NPC fights get different regular enemies and replay by seed", NpcFightsGetDifferentRegularEnemies)
 };
 
 var failures = new List<string>();
@@ -166,7 +167,8 @@ static void PresetConfigurationRoundTrips()
             BossPreset = "DLC Bosses.json",
             PairingPreset = "DLC Pairings.json",
             ClearArenasEnabled = true,
-            ClearArenaReplacementId = "9999999"
+            ClearArenaReplacementId = "9999999",
+            RandomizeRegularEnemiesToNpcFights = true
         });
 
         PresetConfiguration loaded = service.LoadConfiguration(fileName);
@@ -177,6 +179,7 @@ static void PresetConfigurationRoundTrips()
         Assert(loaded.PairingPreset == "DLC Pairings.json", "Pairing reference should round-trip.");
         Assert(loaded.ClearArenasEnabled == true, "Clear Arenas should round-trip.");
         Assert(loaded.ClearArenaReplacementId == "9999999", "Clear arena replacement ID should round-trip.");
+        Assert(loaded.RandomizeRegularEnemiesToNpcFights, "NPC fights option should round-trip.");
 
         service.SaveConfiguration("DLC Bananza", new PresetConfiguration
         {
@@ -437,6 +440,34 @@ static bool DictionaryEquals(Dictionary<string, string> first, Dictionary<string
     return first.Count == second.Count
         && first.All(pair => second.TryGetValue(pair.Key, out var value)
             && string.Equals(pair.Value, value, StringComparison.OrdinalIgnoreCase));
+}
+
+static void NpcFightsGetDifferentRegularEnemies()
+{
+    var npcFights = new NpcFightEnemies
+    {
+        NpcFights = new() { ["1"] = "Fight A", ["2"] = "Fight B", ["3"] = "Fight C" },
+        RegularEnemies = new() { ["10"] = "Enemy A", ["11"] = "Enemy B", ["12"] = "Enemy C", ["13"] = "Enemy D" }
+    };
+
+    Assert(npcFights.Check(new[] { "99" }) == string.Empty, "NPC fights should pass the check.");
+    Assert(npcFights.Check(new[] { "2" }) != string.Empty, "An NPC fight that is also an arena should fail the check.");
+
+    for (int seed = 1; seed <= 200; seed++)
+    {
+        var pairs = npcFights.Place(seed);
+        Assert(pairs.Select(p => p.ArenaId.Value).SequenceEqual(new[] { "1", "2", "3" }), "Every NPC fight should be placed once.");
+        Assert(pairs.Select(p => p.BossId.Value).Distinct().Count() == 3, "NPC fights should get different enemies.");
+        Assert(pairs.All(p => npcFights.RegularEnemies.ContainsKey(p.BossId.Value)), "Enemies should come from the regular enemy list.");
+        Assert(npcFights.Place(seed).Select(p => p.BossId.Value).SequenceEqual(pairs.Select(p => p.BossId.Value)), "The same seed should give the same enemies.");
+    }
+
+    var tooFew = new NpcFightEnemies
+    {
+        NpcFights = new() { ["1"] = "Fight A", ["2"] = "Fight B" },
+        RegularEnemies = new() { ["10"] = "Enemy A" }
+    };
+    Assert(tooFew.Check(Array.Empty<string>()) != string.Empty, "Fewer enemies than NPC fights should fail the check.");
 }
 
 static void Assert(bool condition, string message)
