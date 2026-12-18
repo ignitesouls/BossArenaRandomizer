@@ -2367,6 +2367,22 @@
     "scaling": 11,
     "dlc": false
   },
+  "Swordhand of Night Anna": {
+    "id": "2051450730",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 20,
+    "scaling": 25,
+    "dlc": false
+  },
+  "Swordhand of Night Jolan": {
+    "id": "2051450701",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 20,
+    "scaling": 25,
+    "dlc": false
+  },
   "Tall Oracle Envoy": {
     "id": "11000390",
     "type": 9,
