@@ -1,14 +1,14 @@
 {
-  "Description": "Rykard only in very large arenas that aren't open world.",
+  "Description": "Rykard and the God-Devouring Serpent only in the arenas listed in the Rykard arenas group.",
   "Rules": [
     {
-      "Note": "Very large enclosed arenas: arenas the Arena Size Restrictions preset lets dragons into, without open-world ones",
+      "Note": "Rykard arenas: Groups.json",
       "Bosses": [
         "Rykard 1",
         "Rykard 2"
       ],
       "OnlyIn": [
-        "@Very large enclosed arenas"
+        "@Rykard arenas"
       ]
     }
   ]

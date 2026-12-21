@@ -89,8 +89,6 @@
     "Putrid Tree Spirit",
     "Regal Ancestor Spirit",
     "Romina Saint of the Bud",
-    "Rykard 1",
-    "Rykard 2",
     "Scadutree Avatar",
     "Starscourge Radahn",
     "Ulcerated Tree Spirit",
@@ -98,26 +96,18 @@
     "Ulcerated Tree Spirit MT"
   ],
   "Uneven ground problems": [],
-  "Very large enclosed arenas": [
-    "Astel Naturalborn of the Void",
-    "Astel Stars of Darkness",
+  "Rykard arenas": [
     "Bayle the Dread",
     "Commander Gaius",
-    "Dragonkin Soldier of Nokstella",
-    "Dragonlord Placidusax",
-    "Elden Beast",
-    "Fire Giant 1",
-    "Fire Giant 2",
-    "Lichdragon Fortissax",
     "Metyr Mother of Fingers",
     "Putrescent Knight",
-    "Putrid Tree Spirit",
-    "Rennala 2",
     "Scadutree Avatar",
-    "Starscourge Radahn",
-    "Ulcerated Tree Spirit",
-    "Valiant Gargoyles",
-    "Wind Divine Warrior"
+    "Divine Beast Dancing Lion",
+    "Romina Saint of the Bud",
+    "Jori Elder Inquisitor",
+    "Rellana Twin Moon Knight",
+    "Promised Consort Radahn 1",
+    "Promised Consort Radahn 2"
   ],
   "Main path arenas": [],
   "Very difficult bosses": []
