@@ -222,6 +222,22 @@ namespace BossArenaRandomizer.ViewModels
             }
         }
 
+        private string _pairingRulesText = string.Empty;
+        // Pairing rule files in Data\PairingRules, by name, separated by commas
+        public string PairingRulesText
+        {
+            get => _pairingRulesText;
+            set
+            {
+                if (SetProperty(ref _pairingRulesText, value))
+                    InvalidateActiveConfiguration();
+            }
+        }
+
+        private List<string> SelectedPairingRules() => PairingRulesText
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .ToList();
+
         private string _lastGeneratedOutputPath = string.Empty;
         public string LastGeneratedOutputPath
         {
@@ -533,7 +549,8 @@ namespace BossArenaRandomizer.ViewModels
                     ClearArenaReplacementId = string.IsNullOrWhiteSpace(clearArenaReplacementId)
                         ? "2822374"
                         : clearArenaReplacementId,
-                    RandomizeRegularEnemiesToNpcFights = RandomizeRegularEnemiesToNpcFights
+                    RandomizeRegularEnemiesToNpcFights = RandomizeRegularEnemiesToNpcFights,
+                    PairingRules = SelectedPairingRules()
                 });
 
                 LoadConfigurations();
@@ -719,6 +736,7 @@ namespace BossArenaRandomizer.ViewModels
                         ? "2822374"
                         : configuration.ClearArenaReplacementId.Trim();
                     RandomizeRegularEnemiesToNpcFights = configuration.RandomizeRegularEnemiesToNpcFights;
+                    PairingRulesText = string.Join(", ", configuration.PairingRules ?? new List<string>());
 
                     ApplyArenaPresetSelection(SelectedArenaPreset);
                     ApplyBossPresetSelection(SelectedBossPreset);
@@ -973,6 +991,7 @@ namespace BossArenaRandomizer.ViewModels
                     ? "2822374"
                     : clearArenaReplacementId,
                 RandomizeRegularEnemiesToNpcFights = RandomizeRegularEnemiesToNpcFights,
+                PairingRules = SelectedPairingRules(),
                 SeedCount = seedCountOverride ?? SeedCount,
                 ReplaySeed = replaySeed,
                 FileNamePattern = FileNamePattern,

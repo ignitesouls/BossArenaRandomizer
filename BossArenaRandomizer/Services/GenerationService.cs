@@ -63,6 +63,24 @@ namespace BossArenaRandomizer.Services
                 return Fail($"Pairing preset could not be loaded: {ex.Message}");
             }
 
+            var ruleLines = new List<string>();
+            if (request.PairingRules.Count > 0)
+            {
+                try
+                {
+                    validator = PairingRules.Apply(
+                        validator,
+                        request.Arenas,
+                        request.PairingRules,
+                        Path.Combine(request.BasePath, "Data"),
+                        ruleLines);
+                }
+                catch (Exception ex)
+                {
+                    return Fail($"Pairing rules could not be applied: {ex.Message}");
+                }
+            }
+
             var pairingCache = IndexedPairingCache.Build(request.Arenas, request.Bosses, validator);
             var selectedGraph = SelectedPairingGraph.Build(pairingCache, request.SelectedArenaIds, request.SelectedBossIds);
             var debugLog = new DebugLogBuilder(request);
@@ -72,8 +90,9 @@ namespace BossArenaRandomizer.Services
                 request.SelectedArenaIds,
                 request.SelectedBossIds);
 
-            var validationLines = validation.Issues
-                .Select(x => $"[{x.Severity}] {x.Message}")
+            var validationLines = ruleLines
+                .Select(x => $"[Info] {x}")
+                .Concat(validation.Issues.Select(x => $"[{x.Severity}] {x.Message}"))
                 .ToList();
 
             debugLog.AppendValidation(validationLines);

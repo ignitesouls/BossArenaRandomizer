@@ -1,0 +1,206 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+
+namespace BossArenaRandomizer.Core
+{
+    // Pairing rules: named sets of restrictions applied on top of a pairing preset, so a restriction can be switched
+    // on or off in a configuration without editing the preset itself. Each rule file is Data\PairingRules\<name>.json:
+    //
+    //   {
+    //     "Description": "What the rules are for",
+    //     "Rules": [
+    //       { "Note": "...", "Bosses": [ ... ], "NotIn":  [ arenas ] },   these bosses never go in these arenas
+    //       { "Note": "...", "Bosses": [ ... ], "OnlyIn": [ arenas ] }    these bosses go in these arenas only
+    //     ]
+    //   }
+    //
+    // Every entry is a name from the database (AllArenaBossesDatabase.json), an entity ID, or "@Group" for a list in
+    // Data\PairingRules\Groups.json. A rule can only take pairs away, never add any the preset doesn't allow.
+    public sealed class PairingRuleFile
+    {
+        public string Description { get; set; } = string.Empty;
+        public List<PairingRule> Rules { get; set; } = new();
+    }
+
+    public sealed class PairingRule
+    {
+        public string Note { get; set; } = string.Empty;
+        public List<string> Bosses { get; set; } = new();
+        public List<string> NotIn { get; set; } = new();
+        public List<string> OnlyIn { get; set; } = new();
+    }
+
+    public static class PairingRules
+    {
+        public const string FolderName = "PairingRules";
+        public const string GroupsFileName = "Groups.json";
+
+        private static readonly JsonSerializerOptions JsonOptions = new()
+        {
+            PropertyNameCaseInsensitive = true,
+            ReadCommentHandling = JsonCommentHandling.Skip,
+            AllowTrailingCommas = true
+        };
+
+        // The rule files in a Data folder, by name (without .json), for listing in a window
+        public static List<string> Available(string dataFolder)
+        {
+            string folder = Path.Combine(dataFolder, FolderName);
+            if (!Directory.Exists(folder))
+                return new List<string>();
+
+            return Directory.GetFiles(folder, "*.json")
+                .Select(path => Path.GetFileNameWithoutExtension(path))
+                .Where(name => !name.Equals(Path.GetFileNameWithoutExtension(GroupsFileName), StringComparison.OrdinalIgnoreCase))
+                .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
+                .ToList();
+        }
+
+        // The preset with every pair the named rule files forbid taken out. dataFolder is BAR's Data folder.
+        // One line per rule file is added to report.
+        public static PairingPresetValidator Apply(
+            PairingPresetValidator preset,
+            IReadOnlyDictionary<string, ArenaInfo> database,
+            IEnumerable<string> ruleNames,
+            string dataFolder,
+            List<string> report)
+        {
+            List<string> names = ruleNames
+                .Where(name => !string.IsNullOrWhiteSpace(name))
+                .Select(name => name.Trim())
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+            if (names.Count == 0)
+                return preset;
+
+            var files = names.Select(name => (name, Load(dataFolder, name))).ToList();
+            return Apply(preset, database, files, LoadGroups(dataFolder), report);
+        }
+
+        public static PairingPresetValidator Apply(
+            PairingPresetValidator preset,
+            IReadOnlyDictionary<string, ArenaInfo> database,
+            IEnumerable<(string Name, PairingRuleFile File)> ruleFiles,
+            IReadOnlyDictionary<string, List<string>> groups,
+            List<string> report)
+        {
+            var allowed = preset.AllowedBossIdsByArenaId.ToDictionary(
+                kvp => kvp.Key,
+                kvp => new HashSet<string>(kvp.Value, StringComparer.OrdinalIgnoreCase),
+                StringComparer.OrdinalIgnoreCase);
+            var resolver = new Resolver(database, groups);
+
+            foreach (var (name, file) in ruleFiles)
+            {
+                int removed = 0;
+                foreach (PairingRule rule in file.Rules)
+                {
+                    HashSet<string> bosses = resolver.Ids(rule.Bosses, name);
+
+                    if (rule.NotIn.Count > 0)
+                    {
+                        HashSet<string> arenas = resolver.Ids(rule.NotIn, name);
+                        foreach (string arena in arenas)
+                        {
+                            if (allowed.TryGetValue(arena, out HashSet<string>? bossIds))
+                                removed += bossIds.RemoveWhere(bosses.Contains);
+                        }
+                    }
+
+                    if (rule.OnlyIn.Count > 0)
+                    {
+                        HashSet<string> arenas = resolver.Ids(rule.OnlyIn, name);
+                        foreach (KeyValuePair<string, HashSet<string>> entry in allowed)
+                        {
+                            if (!arenas.Contains(entry.Key))
+                                removed += entry.Value.RemoveWhere(bosses.Contains);
+                        }
+                    }
+                }
+
+                report.Add($"Pairing rule '{name}': {removed} boss-arena pairs taken out");
+            }
+
+            return new PairingPresetValidator(allowed);
+        }
+
+        public static PairingRuleFile Load(string dataFolder, string name)
+        {
+            string path = Path.Combine(dataFolder, FolderName, name + ".json");
+            if (!File.Exists(path))
+                throw new FileNotFoundException($"Pairing rule '{name}' not found. Expected {path}.", path);
+
+            return JsonSerializer.Deserialize<PairingRuleFile>(File.ReadAllText(path), JsonOptions)
+                ?? throw new InvalidDataException($"Pairing rule '{name}' is empty.");
+        }
+
+        public static Dictionary<string, List<string>> LoadGroups(string dataFolder)
+        {
+            string path = Path.Combine(dataFolder, FolderName, GroupsFileName);
+            if (!File.Exists(path))
+                return new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+
+            var groups = JsonSerializer.Deserialize<Dictionary<string, List<string>>>(File.ReadAllText(path), JsonOptions)
+                ?? new Dictionary<string, List<string>>();
+            return new Dictionary<string, List<string>>(groups, StringComparer.OrdinalIgnoreCase);
+        }
+
+        // Turns names, IDs and @Groups into entity IDs
+        private sealed class Resolver
+        {
+            private readonly Dictionary<string, string> _idsByName;
+            private readonly IReadOnlyDictionary<string, List<string>> _groups;
+
+            public Resolver(IReadOnlyDictionary<string, ArenaInfo> database, IReadOnlyDictionary<string, List<string>> groups)
+            {
+                _idsByName = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (KeyValuePair<string, ArenaInfo> entry in database)
+                    _idsByName[entry.Key] = entry.Value.id;
+                _groups = groups;
+            }
+
+            public HashSet<string> Ids(IEnumerable<string> entries, string ruleName)
+            {
+                var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (string entry in entries)
+                    Add(entry, ruleName, ids, new HashSet<string>(StringComparer.OrdinalIgnoreCase));
+                return ids;
+            }
+
+            private void Add(string entry, string ruleName, HashSet<string> ids, HashSet<string> openGroups)
+            {
+                string text = entry.Trim();
+                if (text.Length == 0)
+                    return;
+
+                if (text.StartsWith('@'))
+                {
+                    string group = text[1..].Trim();
+                    if (!_groups.TryGetValue(group, out List<string>? members))
+                        throw new InvalidDataException($"Pairing rule '{ruleName}': there is no group '{group}' in {GroupsFileName}.");
+                    if (!openGroups.Add(group))
+                        throw new InvalidDataException($"Pairing rule '{ruleName}': group '{group}' contains itself.");
+
+                    foreach (string member in members)
+                        Add(member, ruleName, ids, openGroups);
+
+                    openGroups.Remove(group);
+                    return;
+                }
+
+                if (text.All(char.IsDigit))
+                {
+                    ids.Add(text);
+                    return;
+                }
+
+                if (!_idsByName.TryGetValue(text, out string? id))
+                    throw new InvalidDataException($"Pairing rule '{ruleName}': '{text}' isn't a name in the database.");
+                ids.Add(id);
+            }
+        }
+    }
+}

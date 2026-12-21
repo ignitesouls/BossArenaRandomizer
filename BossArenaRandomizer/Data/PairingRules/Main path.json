@@ -1,0 +1,14 @@
+{
+  "Description": "Keeps the hardest bosses off the main path. Fill in the two groups in Groups.json.",
+  "Rules": [
+    {
+      "Note": "Very difficult bosses never on the main path",
+      "Bosses": [
+        "@Very difficult bosses"
+      ],
+      "NotIn": [
+        "@Main path arenas"
+      ]
+    }
+  ]
+}

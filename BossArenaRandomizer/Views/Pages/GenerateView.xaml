@@ -201,6 +201,17 @@
                                        TextWrapping="Wrap"/>
                         </CheckBox>
                     </Grid>
+
+                    <Grid Margin="0,9,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="96"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Pairing Rules" Foreground="#A9A9B3" VerticalAlignment="Center"/>
+                        <TextBox Grid.Column="1"
+                                 ToolTip="Rule files in Data\PairingRules, separated by commas, e.g. Uneven arenas, Rykard"
+                                 Text="{Binding PairingRulesText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
                 </StackPanel>
             </Border>
 

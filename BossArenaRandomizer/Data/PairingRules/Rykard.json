@@ -1,0 +1,15 @@
+{
+  "Description": "Rykard only in very large arenas that aren't open world.",
+  "Rules": [
+    {
+      "Note": "Very large enclosed arenas: arenas the Arena Size Restrictions preset lets dragons into, without open-world ones",
+      "Bosses": [
+        "Rykard 1",
+        "Rykard 2"
+      ],
+      "OnlyIn": [
+        "@Very large enclosed arenas"
+      ]
+    }
+  ]
+}

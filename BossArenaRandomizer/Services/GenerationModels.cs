@@ -35,6 +35,8 @@ namespace BossArenaRandomizer.Services
         public string ClearArenaReplacementId { get; init; } = "2822374";
         // Puts regular enemies from Data\NpcFightEnemies.json in place of the NPC fights listed there
         public bool RandomizeRegularEnemiesToNpcFights { get; init; }
+        // Pairing rule files in Data\PairingRules (names without .json), applied on top of the pairing preset
+        public IReadOnlyList<string> PairingRules { get; init; } = Array.Empty<string>();
         public bool WriteOutputFiles { get; init; } = true;
 
         public int MaxAttempts { get; init; } = 1500;

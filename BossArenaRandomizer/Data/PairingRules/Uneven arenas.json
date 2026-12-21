@@ -1,0 +1,28 @@
+{
+  "Description": "Arenas with uneven ground or cliffs, where very large bosses, dragons and duos get stuck or fall out.",
+  "Rules": [
+    {
+      "Note": "No dragons, duos, very large bosses or other uneven-ground problems in these arenas",
+      "Bosses": [
+        "@Dragons",
+        "@Duos and groups",
+        "@Very large bosses",
+        "@Uneven ground problems"
+      ],
+      "NotIn": [
+        "Ghostflame Dragon Reprimand",
+        "Tree Sentinel Hinterlands 1",
+        "Tree Sentinel Hinterlands 2",
+        "Fallingstar Beast Hinterlands",
+        "Ymir Mother of Fingers",
+        "Jori Elder Inquisitor",
+        "Promised Consort Radahn 1",
+        "Promised Consort Radahn 2",
+        "Ancient Dragon Senessax",
+        "Jagged Peak Drake 2",
+        "Dryleaf Dane",
+        "Rugalea the Great Red Bear"
+      ]
+    }
+  ]
+}

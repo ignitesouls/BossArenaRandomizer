@@ -2279,6 +2279,14 @@
     "scaling": 27,
     "dlc": true
   },
+  "Sleep Pot Troll": {
+    "id": "2047370300",
+    "type": 9,
+    "nightBoss": 0,
+    "region": 19,
+    "scaling": 24,
+    "dlc": true
+  },
   "Smith Golem": {
     "id": "42030300",
     "type": 9,

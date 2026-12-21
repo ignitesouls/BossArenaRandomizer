@@ -12,7 +12,8 @@ var tests = new (string Name, Action Run)[]
     ("Clear arena IDs save, reload, and reject duplicates", ClearArenaIdsRoundTrip),
     ("Output failure does not stop the batch", OutputFailureDoesNotStopBatch),
     ("Custom analyze lines save, reload, and match", CustomAnalyzeLinesRoundTrip),
-    ("NPC fights get different regular enemies and replay by seed", NpcFightsGetDifferentRegularEnemies)
+    ("NPC fights get different regular enemies and replay by seed", NpcFightsGetDifferentRegularEnemies),
+    ("Pairing rules take pairs out by name, ID and group", PairingRulesTakePairsOut)
 };
 
 var failures = new List<string>();
@@ -468,6 +469,59 @@ static void NpcFightsGetDifferentRegularEnemies()
         RegularEnemies = new() { ["10"] = "Enemy A" }
     };
     Assert(tooFew.Check(Array.Empty<string>()) != string.Empty, "Fewer enemies than NPC fights should fail the check.");
+}
+
+static void PairingRulesTakePairsOut()
+{
+    var preset = new PairingPresetValidator(new Dictionary<string, HashSet<string>>
+    {
+        ["1"] = new HashSet<string> { "10", "11", "12" },
+        ["2"] = new HashSet<string> { "10", "11", "12" },
+        ["3"] = new HashSet<string> { "10", "11", "12" }
+    });
+    var database = new Dictionary<string, ArenaInfo>
+    {
+        ["Arena One"] = new ArenaInfo { id = "1" },
+        ["Arena Two"] = new ArenaInfo { id = "2" },
+        ["Arena Three"] = new ArenaInfo { id = "3" },
+        ["Boss Ten"] = new ArenaInfo { id = "10" },
+        ["Boss Eleven"] = new ArenaInfo { id = "11" },
+        ["Boss Twelve"] = new ArenaInfo { id = "12" }
+    };
+    var groups = new Dictionary<string, List<string>>
+    {
+        ["Big"] = new List<string> { "Boss Ten" },
+        ["Wide arenas"] = new List<string> { "arena three" }
+    };
+    var files = new List<(string Name, PairingRuleFile File)>
+    {
+        ("Uneven", new PairingRuleFile { Rules = { new PairingRule { Bosses = { "@Big" }, NotIn = { "Arena One", "2" } } } }),
+        ("Only wide", new PairingRuleFile { Rules = { new PairingRule { Bosses = { "Boss Eleven" }, OnlyIn = { "@Wide arenas" } } } })
+    };
+
+    var report = new List<string>();
+    var allowed = PairingRules.Apply(preset, database, files, groups, report).AllowedBossIdsByArenaId;
+
+    Assert(allowed["1"].SetEquals(new[] { "12" }), "Arena 1 should keep only boss 12.");
+    Assert(allowed["2"].SetEquals(new[] { "12" }), "Arena 2 should keep only boss 12.");
+    Assert(allowed["3"].SetEquals(new[] { "10", "11", "12" }), "Arena 3 should keep every boss.");
+    Assert(preset.AllowedBossIdsByArenaId["1"].Count == 3, "The preset itself should not change.");
+    Assert(report.Count == 2, "Each rule file should report once.");
+
+    bool unknownFails = false;
+    try
+    {
+        var typo = new List<(string Name, PairingRuleFile File)>
+        {
+            ("Typo", new PairingRuleFile { Rules = { new PairingRule { Bosses = { "Boss Tne" }, NotIn = { "1" } } } })
+        };
+        PairingRules.Apply(preset, database, typo, groups, new List<string>());
+    }
+    catch (InvalidDataException)
+    {
+        unknownFails = true;
+    }
+    Assert(unknownFails, "A name that isn't in the database should fail.");
 }
 
 static void Assert(bool condition, string message)
