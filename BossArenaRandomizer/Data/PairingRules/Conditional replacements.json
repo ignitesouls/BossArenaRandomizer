@@ -19,12 +19,9 @@
       "Boss": "Soldier of Godrick",
       "Chance": 50,
       "With": {
-        "10000306": "Exile Soldier",
-        "12020441": "Fallen Hawks Soldier",
         "15000208": "Soldier of Miquella",
         "2810558": "Soldier of Leyndell",
         "2801025": "Soldier of the Mausoleums",
-        "2830307": "Messmer Soldier",
         "2801620": "Soldier of Radahn",
         "2803014": "Soldier of Raya Lucaria"
       }
