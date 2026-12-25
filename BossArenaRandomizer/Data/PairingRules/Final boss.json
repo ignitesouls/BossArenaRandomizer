@@ -1,0 +1,17 @@
+{
+  "Description": "The final arena always gets a major boss, but never one of the hardest. Both lists are in Groups.json.",
+  "Rules": [
+    {
+      "Note": "Only major bosses in Promised Consort Radahn 2's arena",
+      "Bosses": [
+        "@Major bosses"
+      ],
+      "Except": [
+        "@Very difficult bosses"
+      ],
+      "Takes": [
+        "Promised Consort Radahn 2"
+      ]
+    }
+  ]
+}

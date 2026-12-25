@@ -13,7 +13,10 @@ var tests = new (string Name, Action Run)[]
     ("Output failure does not stop the batch", OutputFailureDoesNotStopBatch),
     ("Custom analyze lines save, reload, and match", CustomAnalyzeLinesRoundTrip),
     ("NPC fights get different regular enemies and replay by seed", NpcFightsGetDifferentRegularEnemies),
-    ("Pairing rules take pairs out by name, ID and group", PairingRulesTakePairsOut)
+    ("Pairing rules take pairs out by name, ID and group", PairingRulesTakePairsOut),
+    ("An arena can take only certain bosses", ArenaTakesOnlyCertainBosses),
+    ("Limits per seed hold and keep every arena filled", LimitsPerSeedHold),
+    ("The shipped rule files load and only use known names", ShippedPairingRulesLoad)
 };
 
 var failures = new List<string>();
@@ -522,6 +525,100 @@ static void PairingRulesTakePairsOut()
         unknownFails = true;
     }
     Assert(unknownFails, "A name that isn't in the database should fail.");
+}
+
+static void ArenaTakesOnlyCertainBosses()
+{
+    var preset = new PairingPresetValidator(new Dictionary<string, HashSet<string>>
+    {
+        ["1"] = new HashSet<string> { "10", "11", "12", "13" },
+        ["2"] = new HashSet<string> { "10", "11", "12", "13" }
+    });
+    var database = new Dictionary<string, ArenaInfo>
+    {
+        ["Arena One"] = new ArenaInfo { id = "1" },
+        ["Arena Two"] = new ArenaInfo { id = "2" }
+    };
+    var groups = new Dictionary<string, List<string>>
+    {
+        ["Major"] = new List<string> { "10", "11", "14" },
+        ["Too hard"] = new List<string> { "11" }
+    };
+    var files = new List<(string Name, PairingRuleFile File)>
+    {
+        ("Final", new PairingRuleFile
+        {
+            Rules = { new PairingRule { Bosses = { "@Major" }, Except = { "@Too hard" }, Takes = { "Arena One" } } }
+        })
+    };
+
+    var allowed = PairingRules.Apply(preset, database, files, groups, new List<string>()).AllowedBossIdsByArenaId;
+
+    Assert(allowed["1"].SetEquals(new[] { "10" }), "Arena 1 should only take boss 10; 14 isn't allowed by the preset.");
+    Assert(allowed["2"].Count == 4, "Arena 2 should keep every boss.");
+}
+
+static void LimitsPerSeedHold()
+{
+    // 6 arenas, 12 bosses, and every arena can take every boss. Bosses 10-15 are limited to 2, 16 and 17 to 1.
+    var arenas = Enumerable.Range(1, 6).ToDictionary(i => $"Arena {i}", i => new ArenaInfo { id = i.ToString() });
+    var bosses = Enumerable.Range(10, 12).ToDictionary(i => $"Boss {i}", i => new BossInfo { id = i.ToString() });
+    var bossIds = bosses.Values.Select(b => b.id).ToList();
+    var arenaIds = arenas.Values.Select(a => a.id).ToList();
+    var validator = new PairingPresetValidator(arenaIds.ToDictionary(id => id, _ => bossIds.ToHashSet()));
+    var graph = SelectedPairingGraph.Build(IndexedPairingCache.Build(arenas, bosses, validator), arenaIds, bossIds);
+
+    var files = new List<(string Name, PairingRuleFile File)>
+    {
+        ("Limits", new PairingRuleFile
+        {
+            Limits =
+            {
+                new PairingLimit { Note = "NPCs", Bosses = { "10", "11", "12", "13", "14", "15" }, Max = 2 },
+                new PairingLimit { Note = "Cavalry", Bosses = { "16", "17" }, Max = 1 }
+            }
+        })
+    };
+    List<BossLimit> limits = PairingRules.Limits(arenas, files, new Dictionary<string, List<string>>());
+
+    int most = 0;
+    for (int seed = 1; seed <= 300; seed++)
+    {
+        bool ok = ArenaBossAssigner.TryAssign(graph, 100, new Random(seed), limits, out var result);
+        Assert(ok && result != null, "Every seed should be placed.");
+        Assert(result!.AssignmentPairs.Count == 6, "Every arena should have a boss.");
+
+        int[] counts = limits
+            .Select(limit => result.AssignmentPairs.Count(pair => limit.BossIds.Contains(pair.BossId.Value)))
+            .ToArray();
+        Assert(counts[0] <= 2 && counts[1] <= 1, "No seed should go over a limit.");
+        most = Math.Max(most, counts[0]);
+
+        ArenaBossAssigner.TryAssign(graph, 100, new Random(seed), limits, out var again);
+        Assert(again!.AssignmentPairs.Select(p => p.BossId.Value).SequenceEqual(result.AssignmentPairs.Select(p => p.BossId.Value)),
+            "The same seed should give the same bosses.");
+    }
+    Assert(most == 2, "Seeds should be able to reach a limit.");
+
+    // 4 arenas that can only take bosses 10-13, at most 2 of them: impossible
+    var tight = new PairingPresetValidator(arenaIds.Take(4)
+        .ToDictionary(id => id, _ => new HashSet<string> { "10", "11", "12", "13" }));
+    var tightGraph = SelectedPairingGraph.Build(
+        IndexedPairingCache.Build(arenas, bosses, tight), arenaIds.Take(4).ToList(), bossIds);
+    Assert(!ArenaBossAssigner.TryAssign(tightGraph, 100, new Random(1), limits, out _), "A limit that can't hold should fail.");
+}
+
+static void ShippedPairingRulesLoad()
+{
+    // The app's Data folder is copied next to the tests
+    string dataFolder = Path.Combine(AppContext.BaseDirectory, "Data");
+    var (arenas, _) = new DataRepository(AppContext.BaseDirectory).LoadAllArenaBossDatabase();
+    List<string> names = PairingRules.Available(dataFolder);
+    Assert(names.Count > 0 && arenas.Count > 0, "The rule files and the database should be there.");
+
+    var preset = new PairingPresetValidator(new Dictionary<string, HashSet<string>>());
+    PairingRules.Apply(preset, arenas, names, dataFolder, new List<string>());
+    PairingRules.Limits(arenas, names, dataFolder);
 }
 
 static void Assert(bool condition, string message)

@@ -13,24 +13,40 @@ namespace BossArenaRandomizer.Core
     //     "Description": "What the rules are for",
     //     "Rules": [
     //       { "Note": "...", "Bosses": [ ... ], "NotIn":  [ arenas ] },   these bosses never go in these arenas
-    //       { "Note": "...", "Bosses": [ ... ], "OnlyIn": [ arenas ] }    these bosses go in these arenas only
+    //       { "Note": "...", "Bosses": [ ... ], "OnlyIn": [ arenas ] },   these bosses go in these arenas only
+    //       { "Note": "...", "Bosses": [ ... ], "Takes": [ arenas ] }     these arenas take only these bosses
+    //     ],
+    //     "Limits": [
+    //       { "Note": "...", "Bosses": [ ... ], "Max": 2 }                at most this many of these bosses in one seed
     //     ]
     //   }
     //
     // Every entry is a name from the database (AllArenaBossesDatabase.json), an entity ID, or "@Group" for a list in
-    // Data\PairingRules\Groups.json. A rule can only take pairs away, never add any the preset doesn't allow.
+    // Data\PairingRules\Groups.json. A rule or limit can also have "Except": bosses to leave out of its "Bosses".
+    // A rule can only take pairs away, never add any the preset doesn't allow.
     public sealed class PairingRuleFile
     {
         public string Description { get; set; } = string.Empty;
         public List<PairingRule> Rules { get; set; } = new();
+        public List<PairingLimit> Limits { get; set; } = new();
     }
 
     public sealed class PairingRule
     {
         public string Note { get; set; } = string.Empty;
         public List<string> Bosses { get; set; } = new();
+        public List<string> Except { get; set; } = new();
         public List<string> NotIn { get; set; } = new();
         public List<string> OnlyIn { get; set; } = new();
+        public List<string> Takes { get; set; } = new();
+    }
+
+    public sealed class PairingLimit
+    {
+        public string Note { get; set; } = string.Empty;
+        public List<string> Bosses { get; set; } = new();
+        public List<string> Except { get; set; } = new();
+        public int Max { get; set; } = 1;
     }
 
     public static class PairingRules
@@ -68,16 +84,10 @@ namespace BossArenaRandomizer.Core
             string dataFolder,
             List<string> report)
         {
-            List<string> names = ruleNames
-                .Where(name => !string.IsNullOrWhiteSpace(name))
-                .Select(name => name.Trim())
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .ToList();
-            if (names.Count == 0)
-                return preset;
-
-            var files = names.Select(name => (name, Load(dataFolder, name))).ToList();
-            return Apply(preset, database, files, LoadGroups(dataFolder), report);
+            List<(string Name, PairingRuleFile File)> files = LoadAll(dataFolder, ruleNames);
+            return files.Count == 0
+                ? preset
+                : Apply(preset, database, files, LoadGroups(dataFolder), report);
         }
 
         public static PairingPresetValidator Apply(
@@ -95,10 +105,14 @@ namespace BossArenaRandomizer.Core
 
             foreach (var (name, file) in ruleFiles)
             {
+                if (file.Rules.Count == 0)
+                    continue;
+
                 int removed = 0;
                 foreach (PairingRule rule in file.Rules)
                 {
                     HashSet<string> bosses = resolver.Ids(rule.Bosses, name);
+                    bosses.ExceptWith(resolver.Ids(rule.Except, name));
 
                     if (rule.NotIn.Count > 0)
                     {
@@ -119,12 +133,75 @@ namespace BossArenaRandomizer.Core
                                 removed += entry.Value.RemoveWhere(bosses.Contains);
                         }
                     }
+
+                    if (rule.Takes.Count > 0)
+                    {
+                        HashSet<string> arenas = resolver.Ids(rule.Takes, name);
+                        foreach (string arena in arenas)
+                        {
+                            if (allowed.TryGetValue(arena, out HashSet<string>? bossIds))
+                                removed += bossIds.RemoveWhere(id => !bosses.Contains(id));
+                        }
+                    }
                 }
 
                 report.Add($"Pairing rule '{name}': {removed} boss-arena pairs taken out");
             }
 
             return new PairingPresetValidator(allowed);
+        }
+
+        // The named rule files' limits per seed, for ArenaBossAssigner
+        public static List<BossLimit> Limits(
+            IReadOnlyDictionary<string, ArenaInfo> database,
+            IEnumerable<string> ruleNames,
+            string dataFolder)
+        {
+            return Limits(database, LoadAll(dataFolder, ruleNames), LoadGroups(dataFolder));
+        }
+
+        public static List<BossLimit> Limits(
+            IReadOnlyDictionary<string, ArenaInfo> database,
+            IEnumerable<(string Name, PairingRuleFile File)> ruleFiles,
+            IReadOnlyDictionary<string, List<string>> groups)
+        {
+            var resolver = new Resolver(database, groups);
+            var limits = new List<BossLimit>();
+
+            foreach (var (name, file) in ruleFiles)
+            {
+                foreach (PairingLimit limit in file.Limits)
+                {
+                    if (limit.Max < 0)
+                        throw new InvalidDataException($"Pairing rule '{name}': Max can't be below 0.");
+
+                    HashSet<string> bosses = resolver.Ids(limit.Bosses, name);
+                    bosses.ExceptWith(resolver.Ids(limit.Except, name));
+                    limits.Add(new BossLimit(string.IsNullOrWhiteSpace(limit.Note) ? name : limit.Note, bosses, limit.Max));
+                }
+            }
+
+            return limits;
+        }
+
+        // Entity IDs of a list written like in a rule file: names, IDs and @Groups. source is named in errors.
+        public static HashSet<string> Ids(
+            IEnumerable<string> entries,
+            IReadOnlyDictionary<string, ArenaInfo> database,
+            string dataFolder,
+            string source)
+        {
+            return new Resolver(database, LoadGroups(dataFolder)).Ids(entries, source);
+        }
+
+        private static List<(string Name, PairingRuleFile File)> LoadAll(string dataFolder, IEnumerable<string> ruleNames)
+        {
+            return ruleNames
+                .Where(name => !string.IsNullOrWhiteSpace(name))
+                .Select(name => name.Trim())
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .Select(name => (name, Load(dataFolder, name)))
+                .ToList();
         }
 
         public static PairingRuleFile Load(string dataFolder, string name)

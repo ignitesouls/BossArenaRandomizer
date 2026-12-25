@@ -1,0 +1,19 @@
+{
+  "Description": "How many bosses of a kind one seed can have. The lists are in Groups.json.",
+  "Limits": [
+    {
+      "Note": "NPC clause",
+      "Bosses": [
+        "@Nasty NPC bosses"
+      ],
+      "Max": 2
+    },
+    {
+      "Note": "Night's Cavalry clause",
+      "Bosses": [
+        "@Night's Cavalry"
+      ],
+      "Max": 1
+    }
+  ]
+}

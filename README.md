@@ -67,6 +67,14 @@ The **Preset Pairings** editor controls which bosses are allowed in each arena.
 
 Pairing presets can be validated before generation to identify missing arenas, unavailable bosses, or arenas with no valid assignments.
 
+**Pairing rules** switch extra restrictions on or off without editing a pairing preset. Each file in `Data\PairingRules` is one entry in the list on the Generate page. A rule can:
+
+- keep bosses out of arenas (`NotIn`), or allow them in certain arenas only (`OnlyIn`)
+- let an arena take only certain bosses (`Takes`)
+- limit how many bosses of a kind one seed gets (`Limits`)
+
+Lists of bosses or arenas that several rules use are in `Groups.json`. To see what every arena can get, export the debug log after a dry run and look at **Legal Bosses Per Arena**. Add the pairs that shouldn't be there to `Banned pairs.json`.
+
 ### Save a Configuration
 
 A configuration combines:

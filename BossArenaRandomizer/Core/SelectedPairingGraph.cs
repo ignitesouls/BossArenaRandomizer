@@ -91,6 +91,23 @@ namespace BossArenaRandomizer.Core
                 bossIndexesByArena);
         }
 
+        // The same graph with these bosses legal nowhere. Every index stays the same.
+        public SelectedPairingGraph WithoutBosses(IReadOnlySet<string> bossIds)
+        {
+            return new SelectedPairingGraph(
+                Cache,
+                ArenaCacheIndexes,
+                BossCacheIndexes,
+                ArenaNames,
+                ArenaIds,
+                ArenaRegions,
+                BossNames,
+                BossIds,
+                BossIndexesByArena
+                    .Select(bosses => bosses.Where(index => !bossIds.Contains(BossIds[index])).ToArray())
+                    .ToArray());
+        }
+
         public int[][] CreateShuffledCandidateIndexes(Random rng)
         {
             var shuffled = new int[BossIndexesByArena.Length][];

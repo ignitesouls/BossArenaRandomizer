@@ -68,6 +68,39 @@ namespace BossArenaRandomizer.Core
             return TryAssign(graph, maxAttempts, rng, out result, warnDupeMode, debugLog);
         }
 
+        // The same, with limits per seed ("at most 2 of these bosses"). Whenever a placement goes over a limit, the
+        // bosses over it leave the pool and the placement is made again. Without limits this is the plain placement.
+        public static bool TryAssign(
+            SelectedPairingGraph graph,
+            int maxAttempts,
+            Random rng,
+            IReadOnlyList<BossLimit> limits,
+            out AssignResult? result,
+            Action<string>? warnDupeMode = null,
+            Action<string>? debugLog = null)
+        {
+            if (limits.Count == 0)
+                return TryAssign(graph, maxAttempts, rng, out result, warnDupeMode, debugLog);
+
+            // Starting over helps when the bosses that left the pool were the only ones an arena could take
+            const int tries = 25;
+            for (int attempt = 0; attempt < tries; attempt++)
+            {
+                var gone = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                while (TryAssign(gone.Count == 0 ? graph : graph.WithoutBosses(gone), maxAttempts, rng, out result, warnDupeMode, debugLog))
+                {
+                    HashSet<string> over = BossLimit.Over(limits, result!.AssignmentPairs, rng);
+                    if (over.Count == 0)
+                        return true;
+
+                    gone.UnionWith(over);
+                }
+            }
+
+            result = null;
+            return false;
+        }
+
         public static bool TryAssign(
             SelectedPairingGraph graph,
             int maxAttempts,

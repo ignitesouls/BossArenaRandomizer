@@ -1,0 +1,24 @@
+{
+  "Description": "Single pairs that don't work in game. One rule per arena: the bosses it never gets.",
+  "Rules": [
+    {
+      "Note": "Ghostflame Dragon and Skeletons",
+      "Bosses": [
+        "Dragonlord Placidusax"
+      ],
+      "NotIn": [
+        "Ghostflame Dragon and Skeletons"
+      ]
+    },
+    {
+      "Note": "Metyr Mother of Fingers",
+      "Bosses": [
+        "Astel Naturalborn of the Void",
+        "Astel Stars of Darkness"
+      ],
+      "NotIn": [
+        "Metyr Mother of Fingers"
+      ]
+    }
+  ]
+}

@@ -64,6 +64,7 @@ namespace BossArenaRandomizer.Services
             }
 
             var ruleLines = new List<string>();
+            var limits = new List<BossLimit>();
             if (request.PairingRules.Count > 0)
             {
                 try
@@ -74,6 +75,11 @@ namespace BossArenaRandomizer.Services
                         request.PairingRules,
                         Path.Combine(request.BasePath, "Data"),
                         ruleLines);
+                    limits = PairingRules.Limits(
+                        request.Arenas,
+                        request.PairingRules,
+                        Path.Combine(request.BasePath, "Data"));
+                    ruleLines.AddRange(limits.Select(x => $"Limit '{x.Name}': at most {x.Max} per seed"));
                 }
                 catch (Exception ex)
                 {
@@ -149,6 +155,7 @@ namespace BossArenaRandomizer.Services
                     selectedGraph,
                     request.MaxAttempts,
                     rng,
+                    limits,
                     out var assignResult,
                     warnDupeMode: msg =>
                     {
@@ -277,6 +284,10 @@ namespace BossArenaRandomizer.Services
                     debugLog.AppendLine(line);
                 debugLog.AppendLine();
             }
+
+            debugLog.AppendSection("Legal Bosses Per Arena");
+            foreach (var line in LegalBossList.Lines(selectedGraph))
+                debugLog.AppendLine(line);
 
             result.DebugLog = debugLog.ToString();
             return result;
