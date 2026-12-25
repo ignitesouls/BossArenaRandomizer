@@ -18,8 +18,11 @@ namespace BossArenaRandomizer.Core
     //     ],
     //     "Limits": [
     //       { "Note": "...", "Bosses": [ ... ], "Max": 2 }                at most this many of these bosses in one seed
-    //     ]
-    //   }
+    //     ],
+    //     "Replacements": [
+    //       { "Boss": "...", "Chance": 50, "With": { "14000680": "Alabaster Lord" } }
+    //     ]                                                             once placed, this boss has a 50% chance to turn
+    //   }                                                               into one of these enemies (entity ID: name)
     //
     // Every entry is a name from the database (AllArenaBossesDatabase.json), an entity ID, or "@Group" for a list in
     // Data\PairingRules\Groups.json. A rule or limit can also have "Except": bosses to leave out of its "Bosses".
@@ -29,6 +32,7 @@ namespace BossArenaRandomizer.Core
         public string Description { get; set; } = string.Empty;
         public List<PairingRule> Rules { get; set; } = new();
         public List<PairingLimit> Limits { get; set; } = new();
+        public List<PairingReplacement> Replacements { get; set; } = new();
     }
 
     public sealed class PairingRule
@@ -47,6 +51,14 @@ namespace BossArenaRandomizer.Core
         public List<string> Bosses { get; set; } = new();
         public List<string> Except { get; set; } = new();
         public int Max { get; set; } = 1;
+    }
+
+    public sealed class PairingReplacement
+    {
+        public string Boss { get; set; } = string.Empty;
+        public int Chance { get; set; } = 50;
+        public bool Enabled { get; set; } = true;
+        public Dictionary<string, string> With { get; set; } = new();
     }
 
     public static class PairingRules
@@ -182,6 +194,45 @@ namespace BossArenaRandomizer.Core
             }
 
             return limits;
+        }
+
+        // The named rule files' conditional replacements, for BossReplacement.Apply. Ones with "Enabled": false are left out.
+        public static List<BossReplacement> Replacements(
+            IReadOnlyDictionary<string, ArenaInfo> database,
+            IEnumerable<string> ruleNames,
+            string dataFolder)
+        {
+            return Replacements(database, LoadAll(dataFolder, ruleNames), LoadGroups(dataFolder));
+        }
+
+        public static List<BossReplacement> Replacements(
+            IReadOnlyDictionary<string, ArenaInfo> database,
+            IEnumerable<(string Name, PairingRuleFile File)> ruleFiles,
+            IReadOnlyDictionary<string, List<string>> groups)
+        {
+            var resolver = new Resolver(database, groups);
+            var replacements = new List<BossReplacement>();
+
+            foreach (var (name, file) in ruleFiles)
+            {
+                foreach (PairingReplacement replacement in file.Replacements.Where(r => r.Enabled))
+                {
+                    if (replacement.Chance < 0 || replacement.Chance > 100)
+                        throw new InvalidDataException($"Pairing rule '{name}': the Chance for '{replacement.Boss}' has to be 0 to 100.");
+                    if (replacement.With.Count == 0 || replacement.With.Keys.Any(id => id.Length == 0 || !id.All(char.IsDigit)))
+                        throw new InvalidDataException($"Pairing rule '{name}': '{replacement.Boss}' needs entity IDs in With.");
+
+                    foreach (string bossId in resolver.Ids(new[] { replacement.Boss }, name))
+                    {
+                        replacements.Add(new BossReplacement(
+                            bossId,
+                            replacement.Chance,
+                            replacement.With.Select(enemy => (enemy.Key, enemy.Value)).ToList()));
+                    }
+                }
+            }
+
+            return replacements;
         }
 
         // Entity IDs of a list written like in a rule file: names, IDs and @Groups. source is named in errors.

@@ -1,0 +1,144 @@
+{
+  "Description": "Some bosses can turn into a regular variant of themselves after the bosses are placed. The variants are entity ID: name.",
+  "Replacements": [
+    {
+      "Boss": "Onyx Lord Tunnel",
+      "Chance": 50,
+      "With": {
+        "14000680": "Alabaster Lord"
+      }
+    },
+    {
+      "Boss": "Chief Bloodfiend",
+      "Chance": 50,
+      "With": {
+        "2047470200": "Chief Bloodfiend (Spear)"
+      }
+    },
+    {
+      "Boss": "Soldier of Godrick",
+      "Chance": 50,
+      "With": {
+        "10000306": "Exile Soldier",
+        "12020441": "Fallen Hawks Soldier",
+        "15000218": "Haligtree Soldier",
+        "11000351": "Leyndell Soldier",
+        "2803056": "Mausoleum Soldier",
+        "2830307": "Messmer Soldier",
+        "2820367": "Radahn Soldier",
+        "2802610": "Raya Lucaria Soldier"
+      }
+    },
+    {
+      "Boss": "Beastman of Farum Azula",
+      "Chance": 50,
+      "With": {
+        "13000210": "Beastman of Farum Azula (Curved Sword)"
+      }
+    },
+    {
+      "Boss": "Ancient Dragon Lansseax",
+      "Chance": 50,
+      "With": {
+        "13000701": "Farum Azula Ancient Dragon"
+      }
+    },
+    {
+      "Boss": "Bols Carian Knight",
+      "Chance": 50,
+      "With": {
+        "1035500391": "Ghost Troll Knight",
+        "1051360340": "Fire Sword Troll"
+      }
+    },
+    {
+      "Boss": "Curseblade Labirith",
+      "Chance": 50,
+      "With": {
+        "2046400301": "Curseblade"
+      }
+    },
+    {
+      "Boss": "Putrid Grave Warden Duelist",
+      "Chance": 50,
+      "With": {
+        "2820799": "Putrid Grave Warden Duelist (Hammers)"
+      }
+    },
+    {
+      "Boss": "Mad Pumpkin Head Boss",
+      "Chance": 50,
+      "With": {
+        "2812872": "Mad Pumpkin Head (Hammer)"
+      }
+    },
+    {
+      "Boss": "Miranda Blossom and Sprouts",
+      "Chance": 50,
+      "With": {
+        "2800322": "Madness Miranda",
+        "2802616": "Magic Miranda",
+        "31200350": "Rotten Miranda Blossom"
+      }
+    },
+    {
+      "Boss": "Ulcerated Tree Spirit Gelmir",
+      "Chance": 50,
+      "With": {
+        "2047430300": "Ulcerated Tree Spirit (Ellac River)",
+        "20000410": "Ulcerated Tree Spirit (Belurat)"
+      }
+    },
+    {
+      "Boss": "Ringblade Crystallian Boss",
+      "Chance": 50,
+      "With": {
+        "15000312": "Crystalian (Staff)",
+        "2801803": "Crystalian (Spear)"
+      }
+    },
+    {
+      "Boss": "Roundtable Knight Vyke",
+      "Chance": 50,
+      "With": {
+        "1038480700": "Festering Fingerprint Vyke"
+      }
+    },
+    {
+      "Boss": "Runebear Boss",
+      "Chance": 50,
+      "With": {
+        "2820694": "Feral Runebear"
+      }
+    },
+    {
+      "Boss": "Crucible Knight Evergaol",
+      "Chance": 50,
+      "With": {
+        "16000741": "Tanith's Crucible Knight"
+      }
+    },
+    {
+      "Boss": "Crucible Knight Siluria",
+      "Chance": 50,
+      "With": {
+        "12020431": "Nokron Crucible Knight (Spear)"
+      }
+    },
+    {
+      "Boss": "Mimic Tear",
+      "Chance": 50,
+      "With": {
+        "2800112": "Silver Tear"
+      }
+    },
+    {
+      "Boss": "Guardian Golem Boss",
+      "Chance": 50,
+      "Enabled": false,
+      "With": {
+        "2247460200": "Guardian Golem (Laser)"
+      }
+    }
+  ]
+}

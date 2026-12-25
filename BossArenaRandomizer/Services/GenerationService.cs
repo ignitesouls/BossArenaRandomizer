@@ -65,6 +65,7 @@ namespace BossArenaRandomizer.Services
 
             var ruleLines = new List<string>();
             var limits = new List<BossLimit>();
+            var replacements = new List<BossReplacement>();
             if (request.PairingRules.Count > 0)
             {
                 try
@@ -80,6 +81,12 @@ namespace BossArenaRandomizer.Services
                         request.PairingRules,
                         Path.Combine(request.BasePath, "Data"));
                     ruleLines.AddRange(limits.Select(x => $"Limit '{x.Name}': at most {x.Max} per seed"));
+                    replacements = PairingRules.Replacements(
+                        request.Arenas,
+                        request.PairingRules,
+                        Path.Combine(request.BasePath, "Data"));
+                    if (replacements.Count > 0)
+                        ruleLines.Add($"Conditional replacements: {replacements.Count} bosses can turn into a variant");
                 }
                 catch (Exception ex)
                 {
@@ -181,7 +188,8 @@ namespace BossArenaRandomizer.Services
                     continue;
                 }
 
-                var finalAssignments = assignResult.AssignmentPairs;
+                var replacedLines = new List<string>();
+                var finalAssignments = BossReplacement.Apply(replacements, assignResult.AssignmentPairs, seed, replacedLines);
                 var npcFightAssignments = npcFights?.Place(seed) ?? new List<AssignmentPair>();
                 string outputPath = string.Empty;
 
@@ -242,6 +250,13 @@ namespace BossArenaRandomizer.Services
                     debugLog.AppendLine($"Output: {outputPath}");
 
                 debugLog.AppendAssignments(finalAssignments);
+                if (replacedLines.Count > 0)
+                {
+                    debugLog.AppendLine();
+                    debugLog.AppendLine("Conditional Replacements");
+                    foreach (var line in replacedLines)
+                        debugLog.AppendLine($"  {line}");
+                }
                 if (npcFightAssignments.Count > 0)
                 {
                     debugLog.AppendLine();
@@ -251,7 +266,7 @@ namespace BossArenaRandomizer.Services
                 }
 
                 var uniformityLines = _uniformityReporter.BuildReport(
-                    finalAssignments,
+                    assignResult.AssignmentPairs,
                     request.Bosses,
                     request.SelectedBossIds);
 

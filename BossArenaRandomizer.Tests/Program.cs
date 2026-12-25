@@ -16,7 +16,8 @@ var tests = new (string Name, Action Run)[]
     ("Pairing rules take pairs out by name, ID and group", PairingRulesTakePairsOut),
     ("An arena can take only certain bosses", ArenaTakesOnlyCertainBosses),
     ("Limits per seed hold and keep every arena filled", LimitsPerSeedHold),
-    ("The shipped rule files load and only use known names", ShippedPairingRulesLoad)
+    ("The shipped rule files load and only use known names", ShippedPairingRulesLoad),
+    ("Conditional replacements keep the arenas and their chances", ConditionalReplacementsWork)
 };
 
 var failures = new List<string>();
@@ -619,6 +620,47 @@ static void ShippedPairingRulesLoad()
     var preset = new PairingPresetValidator(new Dictionary<string, HashSet<string>>());
     PairingRules.Apply(preset, arenas, names, dataFolder, new List<string>());
     PairingRules.Limits(arenas, names, dataFolder);
+    Assert(PairingRules.Replacements(arenas, names, dataFolder).Count > 0, "The conditional replacements should load.");
+}
+
+static void ConditionalReplacementsWork()
+{
+    var database = new Dictionary<string, ArenaInfo>
+    {
+        ["Boss One"] = new ArenaInfo { id = "10" },
+        ["Boss Two"] = new ArenaInfo { id = "11" }
+    };
+    var files = new List<(string Name, PairingRuleFile File)>
+    {
+        ("Variants", new PairingRuleFile
+        {
+            Replacements =
+            {
+                new PairingReplacement { Boss = "Boss One", Chance = 50, With = { ["20"] = "Variant A", ["21"] = "Variant B" } },
+                new PairingReplacement { Boss = "Boss Two", Enabled = false, With = { ["22"] = "Never" } }
+            }
+        })
+    };
+    List<BossReplacement> replacements = PairingRules.Replacements(database, files, new Dictionary<string, List<string>>());
+    Assert(replacements.Count == 1, "A replacement that isn't enabled should be left out.");
+
+    var pairs = new List<AssignmentPair>
+    {
+        new() { ArenaId = new ArenaId("1"), ArenaName = "Arena 1", ArenaRegion = 1, BossId = new BossId("10"), BossName = "Boss One" },
+        new() { ArenaId = new ArenaId("2"), ArenaName = "Arena 2", ArenaRegion = 1, BossId = new BossId("11"), BossName = "Boss Two" }
+    };
+    var counts = new Dictionary<string, int> { ["10"] = 0, ["20"] = 0, ["21"] = 0 };
+    for (int seed = 1; seed <= 4000; seed++)
+    {
+        List<AssignmentPair> result = BossReplacement.Apply(replacements, pairs, seed);
+        Assert(result.Count == 2 && result[0].ArenaId.Value == "1" && result[1].BossId.Value == "11",
+            "Only Boss One should ever change, and it should stay in its arena.");
+        counts[result[0].BossId.Value]++;
+        Assert(result[0].BossId.Value == BossReplacement.Apply(replacements, pairs, seed)[0].BossId.Value,
+            "The same seed should give the same variant.");
+    }
+    Assert(Math.Abs(counts["10"] - 2000) < 250 && Math.Abs(counts["20"] - 1000) < 200 && Math.Abs(counts["21"] - 1000) < 200,
+        "Half the seeds should keep the boss, and the rest should be split evenly.");
 }
 
 static void Assert(bool condition, string message)

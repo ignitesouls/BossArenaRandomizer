@@ -1063,6 +1063,14 @@
     "scaling": 14,
     "dlc": false
   },
+  "Frost Erdtree Burial Watchdog": {
+    "id": "30170250",
+    "type": 5,
+    "nightBoss": 0,
+    "region": 7,
+    "scaling": 13,
+    "dlc": false
+  },
   "Full-Grown Fallingstar Beast": {
     "id": "1036540800",
     "type": 3,

@@ -26,6 +26,8 @@
     "Beastman of Farum Azula Duo",
     "Cemetery Shade and Skeletons",
     "Cleanrot Knight Duo",
+    "Commander Niall",
+    "Commander O'Neil",
     "Crucible Knight Duo",
     "Crucible Misbegotten Duo",
     "Crystalian Ringblade Spear Duo",
@@ -42,8 +44,6 @@
     "Miranda Blossom and Sprouts",
     "Miranda Omenkiller Duo",
     "Misbegotten Perfumer Duo",
-    "Night's Cavalry Duo 1",
-    "Night's Cavalry Duo 2",
     "Nox Duo",
     "Putrid Crystalian Trio",
     "Tree Sentinel Duo 1",
@@ -51,10 +51,8 @@
     "Valiant Gargoyles"
   ],
   "Very large bosses": [
-    "Ancestor Spirit",
     "Astel Naturalborn of the Void",
     "Astel Stars of Darkness",
-    "Base Serpent Messmer",
     "Death Rite Bird Caelid",
     "Death Rite Bird Charos",
     "Death Rite Bird Consecrated",
@@ -64,36 +62,12 @@
     "Deathbird Limgrave",
     "Deathbird Scenic Isle",
     "Deathbird Weeping",
-    "Deathblight Beast Dancing Lion",
-    "Divine Beast Dancing Lion",
     "Draconic Tree Sentinel",
-    "Dragonkin Soldier Lake of Rot",
-    "Dragonkin Soldier of Nokstella",
-    "Elden Beast",
-    "Erdtree Avatar Bellum",
-    "Erdtree Avatar Converted Tower",
-    "Erdtree Avatar Duo",
-    "Erdtree Avatar Weeping",
-    "Fallingstar Beast Altus",
-    "Fallingstar Beast Hinterlands",
-    "Fallingstar Beast Sellia",
     "Fire Giant 1",
     "Fire Giant 2",
-    "Full-Grown Fallingstar Beast",
-    "Golden Hippopotamus",
     "Metyr Mother of Fingers",
-    "Midra Lord of Frenzied Flame",
-    "Putrid Avatar Caelid",
-    "Putrid Avatar Consecrated",
-    "Putrid Avatar Dragonbarrow",
-    "Putrid Tree Spirit",
-    "Regal Ancestor Spirit",
-    "Romina Saint of the Bud",
     "Scadutree Avatar",
-    "Starscourge Radahn",
-    "Ulcerated Tree Spirit",
-    "Ulcerated Tree Spirit Gelmir",
-    "Ulcerated Tree Spirit MT"
+    "Starscourge Radahn"
   ],
   "Uneven ground problems": [],
   "Rykard arenas": [
@@ -155,6 +129,7 @@
     "Mohg Lord of Blood",
     "Morgott the Omen King",
     "Promised Consort Radahn 1",
+    "Promised Consort Radahn 2",
     "Putrescent Knight",
     "Radagon of the Golden Order",
     "Red Wolf of Radagon",
@@ -176,18 +151,27 @@
     "Night's Cavalry Weeping"
   ],
   "Nasty NPC bosses": [
-    "Adan Thief of Fire",
-    "Ancient Dragon-Man",
     "Dancer of Ranah",
-    "Dryleaf Dane",
     "Esgar Priest of Blood",
     "Knight of the Solitary Gaol",
     "Lamenter",
-    "Mimic Tear",
     "Necromancer Garris",
     "Rakshasa",
     "Red Bear Mausoleum",
-    "Roundtable Knight Vyke",
     "Sir Gideon Ofnir the All-Knowing"
+  ],
+  "Loretta": [
+    "Loretta Knight of the Haligtree",
+    "Royal Knight Loretta"
+  ],
+  "Fire Prelates": [
+    "Fire Prelate (Crozier)",
+    "Fire Prelate (Whip)"
+  ],
+  "Watchdogs": [
+    "Fire Erdtree Burial Watchdog",
+    "Frost Erdtree Burial Watchdog",
+    "Lightning Erdtree Burial Watchdog",
+    "Scepter Erdtree Burial Watchdog"
   ]
 }
