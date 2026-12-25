@@ -21,12 +21,12 @@
       "With": {
         "10000306": "Exile Soldier",
         "12020441": "Fallen Hawks Soldier",
-        "15000218": "Haligtree Soldier",
-        "11000351": "Leyndell Soldier",
-        "2803056": "Mausoleum Soldier",
+        "15000208": "Soldier of Miquella",
+        "2810558": "Soldier of Leyndell",
+        "2801025": "Soldier of the Mausoleums",
         "2830307": "Messmer Soldier",
-        "2820367": "Radahn Soldier",
-        "2802610": "Raya Lucaria Soldier"
+        "2801620": "Soldier of Radahn",
+        "2803014": "Soldier of Raya Lucaria"
       }
     },
     {
@@ -47,7 +47,7 @@
       "Boss": "Bols Carian Knight",
       "Chance": 50,
       "With": {
-        "1035500391": "Ghost Troll Knight",
+        "2047450380": "Troll Knight",
         "1051360340": "Fire Sword Troll"
       }
     },
@@ -55,7 +55,7 @@
       "Boss": "Curseblade Labirith",
       "Chance": 50,
       "With": {
-        "2046400301": "Curseblade"
+        "2044450200": "Curseblade (Wraiths)"
       }
     },
     {
@@ -85,7 +85,7 @@
       "Boss": "Ulcerated Tree Spirit Gelmir",
       "Chance": 50,
       "With": {
-        "2047430300": "Ulcerated Tree Spirit (Ellac River)",
+        "21000470": "Ulcerated Tree Spirit (Shadow Keep)",
         "20000410": "Ulcerated Tree Spirit (Belurat)"
       }
     },
@@ -93,7 +93,6 @@
       "Boss": "Ringblade Crystallian Boss",
       "Chance": 50,
       "With": {
-        "15000312": "Crystalian (Staff)",
         "2801803": "Crystalian (Spear)"
       }
     },
@@ -122,14 +121,7 @@
       "Boss": "Crucible Knight Siluria",
       "Chance": 50,
       "With": {
-        "12020431": "Nokron Crucible Knight (Spear)"
-      }
-    },
-    {
-      "Boss": "Mimic Tear",
-      "Chance": 50,
-      "With": {
-        "2800112": "Silver Tear"
+        "11000495": "Crucible Knight (Spear)"
       }
     },
     {
@@ -137,7 +129,7 @@
       "Chance": 50,
       "Enabled": false,
       "With": {
-        "2247460200": "Guardian Golem (Laser)"
+        "1047410300": "Guardian Golem (Laser)"
       }
     }
   ]
