@@ -2,12 +2,125 @@
   "Description": "Single pairs that don't work in game. One rule per arena: the bosses it never gets.",
   "Rules": [
     {
+      "Note": "Ancient Dragon Senessax",
+      "Bosses": [
+        "Promised Consort Radahn 2"
+      ],
+      "NotIn": [
+        "Ancient Dragon Senessax"
+      ]
+    },
+    {
+      "Note": "Ancient Dragon-Man",
+      "Bosses": [
+        "Abductor Virgins",
+        "Cleanrot Knight Duo",
+        "Dancer of Ranah",
+        "Divine Beast Dancing Lion",
+        "Knight of the Solitary Gaol",
+        "Lamenter",
+        "Mad Pumpkin Head Duo",
+        "Rakshasa",
+        "Red Bear Mausoleum",
+        "Sir Gideon Ofnir the All-Knowing"
+      ],
+      "NotIn": [
+        "Ancient Dragon-Man"
+      ]
+    },
+    {
+      "Note": "Commander Gaius",
+      "Bosses": [
+        "Promised Consort Radahn 2"
+      ],
+      "NotIn": [
+        "Commander Gaius"
+      ]
+    },
+    {
+      "Note": "Death Rite Bird Charos",
+      "Bosses": [
+        "Promised Consort Radahn 2"
+      ],
+      "NotIn": [
+        "Death Rite Bird Charos"
+      ]
+    },
+    {
+      "Note": "Deathblight Beast Dancing Lion",
+      "Bosses": [
+        "Promised Consort Radahn 2"
+      ],
+      "NotIn": [
+        "Deathblight Beast Dancing Lion"
+      ]
+    },
+    {
+      "Note": "Dryleaf Dane",
+      "Bosses": [
+        "Promised Consort Radahn 2"
+      ],
+      "NotIn": [
+        "Dryleaf Dane"
+      ]
+    },
+    {
+      "Note": "Fallingstar Beast Hinterlands",
+      "Bosses": [
+        "Promised Consort Radahn 2"
+      ],
+      "NotIn": [
+        "Fallingstar Beast Hinterlands"
+      ]
+    },
+    {
       "Note": "Ghostflame Dragon and Skeletons",
       "Bosses": [
-        "Dragonlord Placidusax"
+        "Dragonlord Placidusax",
+        "Promised Consort Radahn 2"
       ],
       "NotIn": [
         "Ghostflame Dragon and Skeletons"
+      ]
+    },
+    {
+      "Note": "Ghostflame Dragon Reprimand",
+      "Bosses": [
+        "Malenia Blade of Miquella",
+        "Promised Consort Radahn 2"
+      ],
+      "NotIn": [
+        "Ghostflame Dragon Reprimand"
+      ]
+    },
+    {
+      "Note": "Jagged Peak Drake 1",
+      "Bosses": [
+        "Fire Giant 2"
+      ],
+      "NotIn": [
+        "Jagged Peak Drake 1"
+      ]
+    },
+    {
+      "Note": "Jagged Peak Drake 2",
+      "Bosses": [
+        "Malenia Blade of Miquella",
+        "Promised Consort Radahn 2",
+        "Sir Gideon Ofnir the All-Knowing"
+      ],
+      "NotIn": [
+        "Jagged Peak Drake 2"
+      ]
+    },
+    {
+      "Note": "Jori Elder Inquisitor",
+      "Bosses": [
+        "Promised Consort Radahn 2",
+        "Sir Gideon Ofnir the All-Knowing"
+      ],
+      "NotIn": [
+        "Jori Elder Inquisitor"
       ]
     },
     {
@@ -18,6 +131,118 @@
       ],
       "NotIn": [
         "Metyr Mother of Fingers"
+      ]
+    },
+    {
+      "Note": "Promised Consort Radahn 2",
+      "Bosses": [
+        "Loretta Knight of the Haligtree"
+      ],
+      "NotIn": [
+        "Promised Consort Radahn 2"
+      ]
+    },
+    {
+      "Note": "Ralva the Great Red Bear",
+      "Bosses": [
+        "Ancient Dragon Senessax",
+        "Bayle the Dread",
+        "Fire Giant 2",
+        "Promised Consort Radahn 2"
+      ],
+      "NotIn": [
+        "Ralva the Great Red Bear"
+      ]
+    },
+    {
+      "Note": "Rugalea the Great Red Bear",
+      "Bosses": [
+        "Malenia Blade of Miquella",
+        "Promised Consort Radahn 2"
+      ],
+      "NotIn": [
+        "Rugalea the Great Red Bear"
+      ]
+    },
+    {
+      "Note": "Sleep Pot Troll",
+      "Bosses": [
+        "Base Serpent Messmer",
+        "Beast Clergyman",
+        "Black Blade Kindred Axe",
+        "Black Blade Kindred Sword",
+        "Commander Gaius",
+        "Commander Niall",
+        "Commander O'Neil",
+        "Devonia",
+        "Divine Beast Dancing Lion",
+        "Frost Lion Guardian",
+        "Full-Grown Fallingstar Beast",
+        "Godefroy the Grafted",
+        "Godfrey First Elden Lord",
+        "Godrick the Grafted",
+        "Godskin Apostle",
+        "Golden Hippopotamus",
+        "Hoarah Loux",
+        "Magma Wyrm Makar",
+        "Malenia Blade of Miquella",
+        "Maliketh the Black Blade",
+        "Margit The Fell Omen",
+        "Messmer the Impaler",
+        "Metyr Mother of Fingers",
+        "Midra Lord of Frenzied Flame",
+        "Misbegotten Crusader",
+        "Mohg Lord of Blood",
+        "Morgott the Omen King",
+        "Promised Consort Radahn 1",
+        "Promised Consort Radahn 2",
+        "Putrescent Knight",
+        "Radagon of the Golden Order",
+        "Ralva the Great Red Bear",
+        "Red Wolf of Radagon",
+        "Rellana Twin Moon Knight",
+        "Rugalea the Great Red Bear",
+        "Starscourge Radahn"
+      ],
+      "NotIn": [
+        "Sleep Pot Troll"
+      ]
+    },
+    {
+      "Note": "Tree Sentinel Hinterlands 1",
+      "Bosses": [
+        "Promised Consort Radahn 2",
+        "Radagon of the Golden Order",
+        "Rellana Twin Moon Knight",
+        "Sir Gideon Ofnir the All-Knowing"
+      ],
+      "NotIn": [
+        "Tree Sentinel Hinterlands 1"
+      ]
+    },
+    {
+      "Note": "Tree Sentinel Hinterlands 2",
+      "Bosses": [
+        "Radagon of the Golden Order",
+        "Rellana Twin Moon Knight",
+        "Sir Gideon Ofnir the All-Knowing"
+      ],
+      "NotIn": [
+        "Tree Sentinel Hinterlands 2"
+      ]
+    },
+    {
+      "Note": "Ymir Mother of Fingers",
+      "Bosses": [
+        "Commander Gaius",
+        "Esgar Priest of Blood",
+        "Hoarah Loux",
+        "Malenia Blade of Miquella",
+        "Promised Consort Radahn 2",
+        "Putrescent Knight"
+      ],
+      "NotIn": [
+        "Ymir Mother of Fingers"
       ]
     }
   ]
