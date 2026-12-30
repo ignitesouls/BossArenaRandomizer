@@ -8,8 +8,8 @@ namespace BossArenaRandomizer.Core
 {
     // "Randomize Regular Enemies to certain NPC fights". Data\NpcFightEnemies.json lists the NPC fights
     // (the NPCs to replace) and the regular enemies that may replace them, each as "entity ID": "name".
-    // Every NPC fight gets a different regular enemy. The names are only labels for the spoiler; the IDs are what
-    // go in the options file.
+    // Every NPC fight gets a different regular enemy. One that is in both lists never replaces itself. The names are
+    // only labels for the spoiler; the IDs are what go in the options file.
     public sealed class NpcFightEnemies
     {
         public const string FileName = "NpcFightEnemies.json";
@@ -31,8 +31,9 @@ namespace BossArenaRandomizer.Core
             if (NpcFights.Count == 0)
                 return $"{FileName} has no NPC fights.";
 
-            if (RegularEnemies.Count < NpcFights.Count)
-                return $"{FileName} needs at least as many regular enemies ({RegularEnemies.Count}) as NPC fights ({NpcFights.Count}).";
+            int enemies = RegularEnemies.Keys.Count(id => !NpcFights.ContainsKey(id));
+            if (enemies < NpcFights.Count)
+                return $"{FileName} needs at least as many regular enemies ({enemies}, without those in the NPC fights) as NPC fights ({NpcFights.Count}).";
 
             var takenIds = taken.ToHashSet();
             var clashes = NpcFights.Keys.Where(takenIds.Contains).ToList();
@@ -52,9 +53,9 @@ namespace BossArenaRandomizer.Core
 
             foreach (var fight in NpcFights)
             {
-                int pick = rng.Next(pool.Count);
-                string enemy = pool[pick];
-                pool.RemoveAt(pick);
+                var candidates = pool.Where(id => id != fight.Key).ToList();
+                string enemy = candidates[rng.Next(candidates.Count)];
+                pool.Remove(enemy);
 
                 pairs.Add(new AssignmentPair
                 {

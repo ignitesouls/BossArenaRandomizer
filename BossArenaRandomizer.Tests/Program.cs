@@ -467,6 +467,15 @@ static void NpcFightsGetDifferentRegularEnemies()
         Assert(npcFights.Place(seed).Select(p => p.BossId.Value).SequenceEqual(pairs.Select(p => p.BossId.Value)), "The same seed should give the same enemies.");
     }
 
+    var inBothLists = new NpcFightEnemies
+    {
+        NpcFights = new() { ["1"] = "Fight A", ["2"] = "Fight B" },
+        RegularEnemies = new() { ["2"] = "Fight B", ["10"] = "Enemy A", ["11"] = "Enemy B" }
+    };
+    Assert(inBothLists.Check(Array.Empty<string>()) == string.Empty, "An enemy may be in both lists.");
+    Assert(Enumerable.Range(1, 200).All(seed => inBothLists.Place(seed).All(p => p.ArenaId.Value != p.BossId.Value)),
+        "An NPC fight should never get its own enemy.");
+
     var tooFew = new NpcFightEnemies
     {
         NpcFights = new() { ["1"] = "Fight A", ["2"] = "Fight B" },

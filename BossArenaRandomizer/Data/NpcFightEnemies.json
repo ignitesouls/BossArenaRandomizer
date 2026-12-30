@@ -4,7 +4,8 @@
     "20010720": "Leda (Leda Fight)",
     "20010722": "Hornsent (Leda Fight)",
     "2051450730": "Swordhand of Night Anna",
-    "2051450701": "Swordhand of Night Jolan"
+    "2051450701": "Swordhand of Night Jolan",
+    "28000801": "Mini Midra"
   },
   "RegularEnemies": {
     "14000680": "Alabaster Lord",
@@ -73,6 +74,7 @@
     "40010301": "Medium Bigmouth Imp",
     "1035500354": "Medium Fingercreeper",
     "2813607": "Mini Bear",
+    "28000801": "Mini Midra",
     "2831929": "Mini Red Bear",
     "2800385": "Night Maiden",
     "35000363": "Omen (Axe)",
