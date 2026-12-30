@@ -1,0 +1,25 @@
+{
+  "Description": "Charo's Hidden Grave always gets a major boss. No duos, NPCs or very large bosses there. The lists are in Groups.json.",
+  "Rules": [
+    {
+      "Note": "No duos, NPCs or very large bosses in Death Rite Bird Charos' arena",
+      "Bosses": [
+        "@Duos and groups",
+        "@NPC bosses",
+        "@Very large bosses"
+      ],
+      "NotIn": [
+        "Death Rite Bird Charos"
+      ]
+    },
+    {
+      "Note": "Only major bosses in Death Rite Bird Charos' arena",
+      "Bosses": [
+        "@Major bosses"
+      ],
+      "Takes": [
+        "Death Rite Bird Charos"
+      ]
+    }
+  ]
+}
