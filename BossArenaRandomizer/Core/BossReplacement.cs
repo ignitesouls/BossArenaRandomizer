@@ -26,7 +26,7 @@ namespace BossArenaRandomizer.Core
             for (int i = 0; i < pairs.Count; i++)
             {
                 AssignmentPair pair = pairs[i];
-                var rng = new Random(unchecked((seed * 37 + 29) * 397 ^ i));
+                var rng = new Random(SeedMix.For(seed, SeedMix.Replacements + i));
                 int roll = rng.Next(100);
                 if (!byBoss.TryGetValue(pair.BossId.Value, out BossReplacement? replacement) || roll >= replacement.Chance)
                 {

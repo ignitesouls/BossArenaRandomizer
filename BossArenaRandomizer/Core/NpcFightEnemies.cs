@@ -47,7 +47,7 @@ namespace BossArenaRandomizer.Core
         // this on or off never changes which boss goes in which arena.
         public List<AssignmentPair> Place(int seed)
         {
-            var rng = new Random(unchecked(seed * 31 + 17));
+            var rng = new Random(SeedMix.For(seed, SeedMix.NpcFights));
             var pool = RegularEnemies.Keys.ToList();
             var pairs = new List<AssignmentPair>();
 
